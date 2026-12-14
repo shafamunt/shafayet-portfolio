@@ -135,10 +135,33 @@ export const site = {
     },
   ] satisfies SocialLink[],
 
+  // ── Writing + newsletter (personal long-form surface) ───────────────────
+  /**
+   * Staged like Skylar’s blog + email list, but scoped to engineering notes —
+   * not politics/faith/memorial content. Wire BUTTONDOWN_API_KEY to leave demo
+   * mode; until then `/api/newsletter` validates and returns `{ demo: true }`.
+   */
+  writing: {
+    intro:
+      "Short notes from the bench — firmware, vehicle buses, and what I am still figuring out.",
+    introMore: [
+      "Project case studies stay on /projects. This surface is for process, status, and the sentences that do not fit a metric row.",
+      "Lab notes is the eventual email version: infrequent, engineering-first. The signup below is a working demo until a list provider is connected.",
+    ],
+  },
+  newsletter: {
+    name: "Lab notes",
+    headline: "Join the email list",
+    blurb: "Infrequent notes on embedded work, DAQ, and shipping school software. No daily drip.",
+    /** Buttondown tag applied on real subscribe. */
+    tag: "lab-notes",
+  },
+
   // ── Navigation ──────────────────────────────────────────────────────────
   nav: [
     { label: "Experience", href: "/experience" },
     { label: "Projects", href: "/projects" },
+    { label: "Writing", href: "/writing" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],

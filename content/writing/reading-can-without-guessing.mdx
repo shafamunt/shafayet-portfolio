@@ -1,0 +1,34 @@
+---
+title: Reading CAN without guessing
+summary: >-
+  How I approach an unfamiliar vehicle bus — capture first, name fields later,
+  and keep a lab notebook that survives the next design review.
+date: "2026-10-02"
+category: Firmware
+tags:
+  - CAN
+  - Debugging
+  - Notes
+featured: false
+draft: false
+---
+
+The first week on a shared vehicle bus, everyone wants you to “just send the
+message.” That is how you brick a review.
+
+## Capture before authorship
+
+I start with a capture of what is already on the wire — bitrate, IDs that
+repeat, payloads that change with vehicle state. Naming comes after the pattern
+is stable. If I cannot point at a trace, I do not invent a DBC entry.
+
+## Notebook discipline
+
+Each session gets: goal, setup, what I expected, what I saw, next experiment.
+Screenshots of the tool are fine; a one-line conclusion is required. Future-me
+forgets the clever Wireshark filter within a week.
+
+## What I still get wrong
+
+I still jump to a firmware patch when the harness is the bug. Writing that
+mistake down once usually saves two lab nights later.
