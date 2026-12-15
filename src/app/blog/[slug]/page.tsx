@@ -8,7 +8,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { BlurReveal } from "@/components/motion/blur-reveal";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { NewsletterSignup } from "@/components/writing/newsletter-signup";
+import { NewsletterSignup } from "@/components/blog/newsletter-signup";
 import {
   formatWritingDate,
   getAdjacentWriting,
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function WritingPostPage({ params }: PageProps) {
+export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
   const post = getWriting(slug);
   if (!post) notFound();
@@ -52,11 +52,11 @@ export default async function WritingPostPage({ params }: PageProps) {
   return (
     <article className="container-page py-12 md:py-16">
       <Link
-        href="/writing"
+        href="/blog"
         className="group mb-10 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-subtle transition-colors hover:text-foreground"
       >
         <ArrowLeft className="size-3.5 transition-transform duration-300 group-hover:-translate-x-0.5" />
-        All writing
+        All posts
       </Link>
 
       <header className="mx-auto max-w-2xl">
@@ -119,7 +119,7 @@ export default async function WritingPostPage({ params }: PageProps) {
       >
         {prev && (
           <Link
-            href={`/writing/${prev.slug}`}
+            href={`/blog/${prev.slug}`}
             className="group rounded-card border border-border bg-surface/30 p-5 transition-colors hover:border-border-strong"
           >
             <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-subtle">
@@ -132,7 +132,7 @@ export default async function WritingPostPage({ params }: PageProps) {
         )}
         {next && (
           <Link
-            href={`/writing/${next.slug}`}
+            href={`/blog/${next.slug}`}
             className="group rounded-card border border-border bg-surface/30 p-5 text-right transition-colors hover:border-border-strong sm:col-start-2"
           >
             <p className="font-mono text-[0.6875rem] uppercase tracking-widest text-subtle">

@@ -4,14 +4,14 @@ import { newsletterSchema } from "@/lib/newsletter-schema";
 import { site } from "@/lib/site";
 
 /**
- * Newsletter subscribe endpoint for /writing.
+ * Newsletter subscribe endpoint for /blog.
  *
  * Providers, tried in order:
  *   1. BUTTONDOWN_API_KEY  → Buttondown subscribers API
  *   2. Demo / staging      → validate + return `{ ok: true, demo: true }`
  *      (default until a provider is configured)
  *
- * Demo mode lets the Writing UI ship for preview without collecting real
+ * Demo mode lets the blog UI ship for preview without collecting real
  * addresses. Flip on Buttondown when ready — no form component changes.
  *
  * See .env.example.
@@ -84,7 +84,7 @@ export async function POST(request: Request) {
         body: JSON.stringify({
           email_address: email,
           tags: [site.newsletter.tag],
-          referrer_url: `${site.url}/writing`,
+          referrer_url: `${site.url}/blog`,
         }),
       });
 

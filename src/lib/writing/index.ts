@@ -1,10 +1,10 @@
 import "server-only";
 
 import { loadWritingPosts } from "./mdx-source";
-import type { WritingCategory, WritingPost } from "./schema";
+import type { WritingPost } from "./schema";
 
-export type { WritingCategory, WritingPost } from "./schema";
-export { WRITING_CATEGORIES, formatWritingDate } from "./schema";
+export type { WritingPost, WritingCategory } from "./schema";
+export { SUGGESTED_BLOG_CATEGORIES, formatWritingDate } from "./schema";
 
 let cache: WritingPost[] | null = null;
 
@@ -32,10 +32,17 @@ export function getWritingSlugs(): string[] {
   return all().map((p) => p.slug);
 }
 
-export function getWritingByCategory(category: WritingCategory | "All"): WritingPost[] {
+export function getWritingByCategory(category: string | "All"): WritingPost[] {
   const posts = getAllWriting();
   if (category === "All") return posts;
   return posts.filter((p) => p.category === category);
+}
+
+/** Unique categories present in published posts, A→Z. */
+export function getBlogCategories(): string[] {
+  return [...new Set(all().map((p) => p.category))].sort((a, b) =>
+    a.localeCompare(b),
+  );
 }
 
 export function getAdjacentWriting(slug: string) {
@@ -47,4 +54,3 @@ export function getAdjacentWriting(slug: string) {
     next: list[(i + 1) % list.length],
   };
 }
-

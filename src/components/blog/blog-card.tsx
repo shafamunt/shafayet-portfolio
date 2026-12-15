@@ -5,14 +5,14 @@ import { Badge } from "@/components/ui/badge";
 import { formatWritingDate, type WritingPost } from "@/lib/writing/schema";
 import { cn } from "@/lib/utils";
 
-export function WritingCard({
+export function BlogCard({
   post,
   className,
 }: {
   post: WritingPost;
   className?: string;
 }) {
-  const href = `/writing/${post.slug}`;
+  const href = `/blog/${post.slug}`;
 
   return (
     <article

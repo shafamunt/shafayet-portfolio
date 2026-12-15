@@ -2,22 +2,20 @@
 
 import { useMemo, useState } from "react";
 
-import { WritingCard } from "@/components/writing/writing-card";
-import {
-  WRITING_CATEGORIES,
-  type WritingCategory,
-  type WritingPost,
-} from "@/lib/writing/schema";
+import { BlogCard } from "@/components/blog/blog-card";
+import type { WritingPost } from "@/lib/writing/schema";
 import { cn } from "@/lib/utils";
 
-type Filter = "All" | WritingCategory;
+type Filter = "All" | string;
 
-export function WritingExplorer({ posts }: { posts: WritingPost[] }) {
+export function BlogExplorer({ posts }: { posts: WritingPost[] }) {
   const [filter, setFilter] = useState<Filter>("All");
 
   const filters = useMemo(() => {
-    const present = new Set(posts.map((p) => p.category));
-    return ["All" as const, ...WRITING_CATEGORIES.filter((c) => present.has(c))];
+    const present = [...new Set(posts.map((p) => p.category))].sort((a, b) =>
+      a.localeCompare(b),
+    );
+    return ["All" as const, ...present];
   }, [posts]);
 
   const visible = useMemo(
@@ -29,7 +27,7 @@ export function WritingExplorer({ posts }: { posts: WritingPost[] }) {
     <div>
       <div
         role="tablist"
-        aria-label="Filter writing by category"
+        aria-label="Filter posts by category"
         className="mb-8 flex flex-wrap gap-2"
       >
         {filters.map((item) => {
@@ -62,7 +60,7 @@ export function WritingExplorer({ posts }: { posts: WritingPost[] }) {
         <ul className="grid gap-5 md:grid-cols-2">
           {visible.map((post) => (
             <li key={post.slug}>
-              <WritingCard post={post} />
+              <BlogCard post={post} />
             </li>
           ))}
         </ul>

@@ -1,22 +1,20 @@
 import { z } from "zod";
 
 /**
- * Writing posts are the long-form / personal surface — separate from project
- * case studies. Same MDX + Zod pattern as `src/lib/content`, so a future CMS
- * swap only needs a new loader.
+ * Personal blog posts — separate from project case studies.
+ * Categories are freeform so you can invent labels as you go
+ * (Technology, Personal, Life, Thoughts, …). Filters on /blog
+ * are built from whatever categories appear in published posts.
  */
 
-export const writingCategorySchema = z.enum([
-  "Embedded",
-  "Firmware",
-  "Automotive",
-  "Build notes",
-  "Lab life",
-]);
-
-export type WritingCategory = z.infer<typeof writingCategorySchema>;
-
-export const WRITING_CATEGORIES = writingCategorySchema.options;
+/** Suggested labels for `_TEMPLATE.mdx` — not enforced. */
+export const SUGGESTED_BLOG_CATEGORIES = [
+  "Personal",
+  "Technology",
+  "Life",
+  "Thoughts",
+  "Notes",
+] as const;
 
 /** YAML often parses bare `2026-11-18` as a Date — normalize to YYYY-MM-DD. */
 const writingDateSchema = z.preprocess((value) => {
@@ -33,16 +31,15 @@ export const writingFrontmatterSchema = z.object({
   summary: z.string().min(1),
   /** ISO date `YYYY-MM-DD` (quoted or bare YAML dates both work). */
   date: writingDateSchema,
-  /** Primary category for filters. */
-  category: writingCategorySchema,
+  /** Freeform category for filters — invent what fits the post. */
+  category: z.string().trim().min(1).max(40),
   /** Extra chips on the card. Keep short. */
   tags: z.array(z.string()).default([]),
-  /** Featured posts pin to the top of the writing index. */
+  /** Featured posts pin to the top of the blog index. */
   featured: z.boolean().default(false),
   /**
    * Optional external artifact (PDF, Notion, Google Doc). When set, the card
-   * can offer “Open PDF” alongside the MDX post — mirrors Skylar’s PDF posts
-   * without forcing every entry to be an embed.
+   * can offer “Open PDF” alongside the MDX post.
    */
   artifact: z
     .object({
@@ -64,6 +61,9 @@ export type WritingPost = WritingFrontmatter & {
   slug: string;
   body: string;
 };
+
+/** @deprecated Use freeform `category: string` — kept for older imports. */
+export type WritingCategory = string;
 
 /** Human date for cards and post headers. Safe for client components. */
 export function formatWritingDate(iso: string) {

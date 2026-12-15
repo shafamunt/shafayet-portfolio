@@ -10,12 +10,12 @@ import { site } from "@/lib/site";
  * Skylar-style skim-then-expand intro: one-line positioning first,
  * longer personal framing behind a toggle.
  */
-export function WritingIntro() {
+export function BlogIntro() {
   const [open, setOpen] = useState(false);
 
   return (
     <div className="max-w-2xl">
-      <p className="text-lead text-muted">{site.writing.intro}</p>
+      <p className="text-lead text-muted">{site.blog.intro}</p>
 
       <AnimatePresence initial={false}>
         {open && (
@@ -27,7 +27,7 @@ export function WritingIntro() {
             className="overflow-hidden"
           >
             <div className="space-y-4 pt-5 text-[1.0625rem] leading-relaxed text-muted">
-              {site.writing.introMore.map((paragraph) => (
+              {site.blog.introMore.map((paragraph) => (
                 <p key={paragraph.slice(0, 40)}>{paragraph}</p>
               ))}
             </div>

@@ -25,12 +25,12 @@ npm run dev          # http://localhost:3000
 | Experience, education, skills | [`src/lib/resume.ts`](src/lib/resume.ts) |
 | About interests | [`src/lib/about.ts`](src/lib/about.ts) |
 | Projects | [`content/projects/*.mdx`](content/projects/) |
-| Writing + Lab notes newsletter | [`content/writing/*.mdx`](content/writing/) · `/writing` · `/api/newsletter` |
+| Personal blog + email list | [`content/blog/*.mdx`](content/blog/) · `/blog` · `/api/newsletter` |
 | Resume PDF | [`public/resume/shafayet-muntasir-resume.pdf`](public/resume/shafayet-muntasir-resume.pdf) — every Resume link points here via `site.resumePath`. Replace this file when you update the PDF you submit. |
 
 Copy [`content/projects/_TEMPLATE.mdx`](content/projects/_TEMPLATE.mdx) to add a project. `featured: true` puts it on the home page. Cover images (optional) go in `public/images/projects/<slug>/`.
 
-Copy [`content/writing/_TEMPLATE.mdx`](content/writing/_TEMPLATE.mdx) to add a post. Category filters and the **Lab notes** signup live on `/writing`. Newsletter stays in demo mode until `BUTTONDOWN_API_KEY` is set (see [`.env.example`](.env.example)).
+Copy [`content/blog/_TEMPLATE.mdx`](content/blog/_TEMPLATE.mdx) to add a post about **anything**. Categories are freeform (filters appear automatically). Email-list signup lives on `/blog` and stays in demo mode until `BUTTONDOWN_API_KEY` is set (see [`.env.example`](.env.example)).
 
 Internal evidence / asset checklist (not published on the site): [`EVIDENCE_CHECKLIST.md`](EVIDENCE_CHECKLIST.md).
 

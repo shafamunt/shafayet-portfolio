@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/projects",
     "/experience",
-    "/writing",
+    "/blog",
     "/about",
     "/contact",
   ].map((path) => ({
@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const writingRoutes = getAllWriting().map((post) => ({
-    url: `${site.url}/writing/${post.slug}`,
+    url: `${site.url}/blog/${post.slug}`,
     lastModified: new Date(post.date),
     changeFrequency: "monthly" as const,
     priority: 0.55,

@@ -135,33 +135,34 @@ export const site = {
     },
   ] satisfies SocialLink[],
 
-  // ── Writing + newsletter (personal long-form surface) ───────────────────
+  // ── Personal blog + email list ──────────────────────────────────────────
   /**
-   * Staged like Skylar’s blog + email list, but scoped to engineering notes —
-   * not politics/faith/memorial content. Wire BUTTONDOWN_API_KEY to leave demo
-   * mode; until then `/api/newsletter` validates and returns `{ demo: true }`.
+   * Open personal surface (Skylar-style): post whatever you want — tech, life,
+   * opinions, photos-as-words. Project case studies stay on /projects.
+   * Wire BUTTONDOWN_API_KEY to leave newsletter demo mode.
    */
-  writing: {
+  blog: {
+    title: "An open record.",
     intro:
-      "Short notes from the bench — firmware, vehicle buses, and what I am still figuring out.",
+      "A personal blog — things I want to write down: builds, Ann Arbor life, music, whatever sticks.",
     introMore: [
-      "Project case studies stay on /projects. This surface is for process, status, and the sentences that do not fit a metric row.",
-      "Lab notes is the eventual email version: infrequent, engineering-first. The signup below is a working demo until a list provider is connected.",
+      "This is not a resume dump. /projects stays the hiring surface; /blog is for the rest of it — unfinished thoughts, status notes, and anything I feel like posting.",
+      "Categories are freeform. Invent a label when you need one. The email list below is the same idea as Skylar’s: optional, infrequent, and still in demo mode until a provider is wired.",
     ],
   },
   newsletter: {
-    name: "Lab notes",
+    name: "Email list",
     headline: "Join the email list",
-    blurb: "Infrequent notes on embedded work, DAQ, and shipping school software. No daily drip.",
+    blurb: "Get a ping when I publish something here — tech, life, or whatever I posted. No daily drip.",
     /** Buttondown tag applied on real subscribe. */
-    tag: "lab-notes",
+    tag: "blog",
   },
 
   // ── Navigation ──────────────────────────────────────────────────────────
   nav: [
     { label: "Experience", href: "/experience" },
     { label: "Projects", href: "/projects" },
-    { label: "Writing", href: "/writing" },
+    { label: "Blog", href: "/blog" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],

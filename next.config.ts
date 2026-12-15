@@ -24,6 +24,16 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react", "motion"],
   },
+  // Earlier demo used /writing — keep bookmarks working. Skipped on static
+  // export (Cloudflare Pages) because `output: "export"` forbids redirects.
+  ...(!staticExport
+    ? {
+        redirects: async () => [
+          { source: "/writing", destination: "/blog", permanent: true },
+          { source: "/writing/:slug", destination: "/blog/:slug", permanent: true },
+        ],
+      }
+    : {}),
 };
 
 export default nextConfig;

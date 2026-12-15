@@ -10,11 +10,11 @@ import {
 } from "./schema";
 
 /**
- * Local MDX source for `content/writing/*.mdx`.
+ * Local MDX source for `content/blog/*.mdx`.
  * Files beginning with `_` are ignored (`_TEMPLATE.mdx`).
  */
 
-const WRITING_DIR = path.join(process.cwd(), "content", "writing");
+const WRITING_DIR = path.join(process.cwd(), "content", "blog");
 
 function readWritingFile(filename: string): WritingPost {
   const slug = filename.replace(/\.mdx?$/, "");
@@ -26,7 +26,7 @@ function readWritingFile(filename: string): WritingPost {
     const issues = parsed.error.issues
       .map((i) => `  - ${i.path.join(".") || "(root)"}: ${i.message}`)
       .join("\n");
-    throw new Error(`Invalid frontmatter in content/writing/${filename}:\n${issues}`);
+    throw new Error(`Invalid frontmatter in content/blog/${filename}:\n${issues}`);
   }
 
   return {

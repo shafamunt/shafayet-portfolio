@@ -96,8 +96,8 @@ export function NewsletterSignup({
             </p>
             <p className="mx-auto mt-2 max-w-md text-sm text-muted">
               {wasDemo
-                ? `${site.newsletter.name} is still in demo mode — no email was stored. Wire BUTTONDOWN_API_KEY when you are ready to collect for real.`
-                : `Expect infrequent notes on embedded work — not a daily drip.`}
+                ? `The email list is still in demo mode — no address was stored. Wire BUTTONDOWN_API_KEY when you are ready to collect for real.`
+                : `Expect infrequent posts — not a daily drip.`}
             </p>
             <Button
               variant="ghost"
