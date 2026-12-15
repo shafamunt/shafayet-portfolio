@@ -38,7 +38,7 @@ Internal evidence / asset checklist (not published on the site): [`EVIDENCE_CHEC
 
 ### Vercel (production — `shafam.dev`)
 
-Full Next.js app with contact API, Spotify API, and image optimization.
+Full Next.js app with contact API, blog newsletter API, and image optimization.
 
 1. Push to `main` on GitHub (auto-deploys via the linked Vercel project).
 2. Env vars (see [`.env.example`](.env.example)): set `NEXT_PUBLIC_SITE_URL=https://shafam.dev` and `CONTACT_TO_EMAIL=shafam@umich.edu` in Vercel → Project → Settings → Environment Variables.
@@ -54,4 +54,4 @@ npm run deploy:pages
 
 → **https://shafam.pages.dev**
 
-Static export only — API routes (`/api/contact`, `/api/spotify`) are not available on Pages.
+Static export only — API routes (`/api/contact`, `/api/newsletter`) are not available on Pages.

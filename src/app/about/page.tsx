@@ -7,12 +7,10 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { BlurReveal } from "@/components/motion/blur-reveal";
 import { PhotoSlideshow } from "@/components/photo-slideshow";
 import { SectionHeading } from "@/components/section-heading";
-import { SpotifyPanel } from "@/components/spotify-panel";
 import { WatchesGrid } from "@/components/watches-grid";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { interests, watchesIntro } from "@/lib/about";
-import { getMusicLibrary } from "@/lib/music";
 import { getPhotos } from "@/lib/photos";
 import { getWatches } from "@/lib/watches";
 import { skills } from "@/lib/resume";
@@ -26,7 +24,6 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   const photos = getPhotos();
   const watches = getWatches();
-  const music = getMusicLibrary();
 
   return (
     <div className="container-page py-16 md:py-24">
@@ -103,25 +100,19 @@ export default function AboutPage() {
           description="Everything a resume has no room for."
         />
 
-        <div className="grid gap-6 lg:grid-cols-12">
-          <Stagger className="grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:content-start">
-            {interests.map((interest, i) => (
-              <StaggerItem key={interest.label} index={i}>
-                <div className="h-full rounded-card border border-border bg-surface/50 p-6 backdrop-blur-sm transition-colors hover:border-border-strong">
-                  <span aria-hidden className="text-3xl">
-                    {interest.emoji}
-                  </span>
-                  <p className="mt-4 font-display text-xl text-foreground">{interest.label}</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{interest.detail}</p>
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
-
-          <Reveal from="right" delay={0.1} className="lg:col-span-5">
-            <SpotifyPanel library={music.tracks} artists={music.topArtists} />
-          </Reveal>
-        </div>
+        <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {interests.map((interest, i) => (
+            <StaggerItem key={interest.label} index={i}>
+              <div className="h-full rounded-card border border-border bg-surface/50 p-6 backdrop-blur-sm transition-colors hover:border-border-strong">
+                <span aria-hidden className="text-3xl">
+                  {interest.emoji}
+                </span>
+                <p className="mt-4 font-display text-xl text-foreground">{interest.label}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">{interest.detail}</p>
+              </div>
+            </StaggerItem>
+          ))}
+        </Stagger>
       </section>
 
       {/* ── Watches ── */}

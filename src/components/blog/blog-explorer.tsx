@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 
 import { BlogCard } from "@/components/blog/blog-card";
+import { EmptyState } from "@/components/empty-state";
 import type { WritingPost } from "@/lib/writing/schema";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +23,15 @@ export function BlogExplorer({ posts }: { posts: WritingPost[] }) {
     () => (filter === "All" ? posts : posts.filter((p) => p.category === filter)),
     [filter, posts],
   );
+
+  if (posts.length === 0) {
+    return (
+      <EmptyState
+        title="No posts yet"
+        hint="Copy content/blog/_TEMPLATE.mdx, write whatever you want, and it shows up here."
+      />
+    );
+  }
 
   return (
     <div>
