@@ -9,7 +9,6 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "spotify:auth": "node scripts/spotify-auth.ts",
     "photos:optimize": "node scripts/optimize-photos.ts",
     "icons:build": "node scripts/make-icons.ts",
     "covers:build": "node scripts/generate-covers.mjs",

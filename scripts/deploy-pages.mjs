@@ -4,7 +4,7 @@
  * (same free *.pages.dev hosting as tajulharamain.pages.dev).
  *
  * API routes are moved aside for the export build (Pages is static assets only).
- * Contact/Spotify APIs remain available on the Vercel deployment.
+ * Contact/newsletter APIs remain available on the Vercel deployment.
  */
 import { execSync } from "node:child_process";
 import fs from "node:fs";

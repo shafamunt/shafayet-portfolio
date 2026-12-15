@@ -25,9 +25,12 @@ npm run dev          # http://localhost:3000
 | Experience, education, skills | [`src/lib/resume.ts`](src/lib/resume.ts) |
 | About interests | [`src/lib/about.ts`](src/lib/about.ts) |
 | Projects | [`content/projects/*.mdx`](content/projects/) |
+| Personal blog + email list | [`content/blog/*.mdx`](content/blog/) · `/blog` · `/api/newsletter` |
 | Resume PDF | [`public/resume/shafayet-muntasir-resume.pdf`](public/resume/shafayet-muntasir-resume.pdf) — every Resume link points here via `site.resumePath`. Replace this file when you update the PDF you submit. |
 
 Copy [`content/projects/_TEMPLATE.mdx`](content/projects/_TEMPLATE.mdx) to add a project. `featured: true` puts it on the home page. Cover images (optional) go in `public/images/projects/<slug>/`.
+
+Copy [`content/blog/_TEMPLATE.mdx`](content/blog/_TEMPLATE.mdx) to add a post about **anything**. Categories are freeform (filters appear automatically). Email-list signup lives on `/blog` and stays in demo mode until `BUTTONDOWN_API_KEY` is set (see [`.env.example`](.env.example)).
 
 Internal evidence / asset checklist (not published on the site): [`EVIDENCE_CHECKLIST.md`](EVIDENCE_CHECKLIST.md).
 
@@ -35,7 +38,7 @@ Internal evidence / asset checklist (not published on the site): [`EVIDENCE_CHEC
 
 ### Vercel (production — `shafam.dev`)
 
-Full Next.js app with contact API, Spotify API, and image optimization.
+Full Next.js app with contact API, blog newsletter API, and image optimization.
 
 1. Push to `main` on GitHub (auto-deploys via the linked Vercel project).
 2. Env vars (see [`.env.example`](.env.example)): set `NEXT_PUBLIC_SITE_URL=https://shafam.dev` and `CONTACT_TO_EMAIL=shafam@umich.edu` in Vercel → Project → Settings → Environment Variables.
@@ -51,4 +54,4 @@ npm run deploy:pages
 
 → **https://shafam.pages.dev**
 
-Static export only — API routes (`/api/contact`, `/api/spotify`) are not available on Pages.
+Static export only — API routes (`/api/contact`, `/api/newsletter`) are not available on Pages.

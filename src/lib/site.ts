@@ -135,10 +135,34 @@ export const site = {
     },
   ] satisfies SocialLink[],
 
+  // ── Personal blog + email list ──────────────────────────────────────────
+  /**
+   * Open personal surface (Skylar-style): post whatever you want — tech, life,
+   * opinions, photos-as-words. Project case studies stay on /projects.
+   * Wire BUTTONDOWN_API_KEY to leave newsletter demo mode.
+   */
+  blog: {
+    title: "An open record.",
+    intro:
+      "A personal blog — things I want to write down: builds, Ann Arbor life, whatever sticks.",
+    introMore: [
+      "This is not a resume dump. /projects stays the hiring surface; /blog is for the rest of it — unfinished thoughts, status notes, and anything I feel like posting.",
+      "Categories are freeform. Invent a label when you need one. The email list below is optional and infrequent — demo mode until a list provider is wired.",
+    ],
+  },
+  newsletter: {
+    name: "Email list",
+    headline: "Join the email list",
+    blurb: "Get a ping when I publish something here. No daily drip.",
+    /** Buttondown tag applied on real subscribe. */
+    tag: "blog",
+  },
+
   // ── Navigation ──────────────────────────────────────────────────────────
   nav: [
     { label: "Experience", href: "/experience" },
     { label: "Projects", href: "/projects" },
+    { label: "Blog", href: "/blog" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
