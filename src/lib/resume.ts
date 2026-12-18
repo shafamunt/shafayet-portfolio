@@ -89,7 +89,7 @@ export const experience: Experience[] = [
     company: "Ford Motor Company",
     role: "Incoming Systems and Core Architecture Intern",
     start: "May 2027",
-    end: "Incoming",
+    end: "Aug 2027",
     location: "Dearborn, MI",
     points: [
       "Incoming intern joining the Systems and Core Architecture team for Summer 2027.",

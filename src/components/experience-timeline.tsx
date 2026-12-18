@@ -3,6 +3,29 @@ import { Badge } from "@/components/ui/badge";
 import type { Experience } from "@/lib/resume";
 import { cn } from "@/lib/utils";
 
+const MONTHS = [
+  "jan",
+  "feb",
+  "mar",
+  "apr",
+  "may",
+  "jun",
+  "jul",
+  "aug",
+  "sep",
+  "oct",
+  "nov",
+  "dec",
+];
+
+/** Turn "May 2027" into a comparable month key; unknown months fall back to year. */
+function toMonthKey(value: string): number {
+  const text = value.trim().toLowerCase();
+  const year = Number(/\d{4}/.exec(text)?.[0] ?? 0);
+  const month = MONTHS.findIndex((m) => text.startsWith(m));
+  return year * 12 + (month === -1 ? 0 : month);
+}
+
 /**
  * Work history as a vertical timeline with a marker rail.
  *
@@ -18,6 +41,11 @@ export function ExperienceTimeline({
   compact?: boolean;
   className?: string;
 }) {
+  const nowKey = (() => {
+    const now = new Date();
+    return now.getFullYear() * 12 + now.getMonth();
+  })();
+
   return (
     <Stagger as="ul" className={cn("relative", className)}>
       {/* The rail. Stops short at the bottom so it does not dangle past the
@@ -29,7 +57,12 @@ export function ExperienceTimeline({
 
       {experience.map((job, i) => {
         const current = job.end.toLowerCase() === "present";
-        const incoming = job.end.toLowerCase() === "incoming";
+        const incoming =
+          job.end.toLowerCase() === "incoming" ||
+          job.role.toLowerCase().startsWith("incoming");
+        // Future roles keep the accent marker even when dates are concrete.
+        const upcoming = !current && toMonthKey(job.start) > nowKey;
+        const active = current || incoming || upcoming;
 
         return (
           <StaggerItem
@@ -48,12 +81,12 @@ export function ExperienceTimeline({
               aria-hidden
               className={cn(
                 "absolute left-0 top-1.5 grid size-[15px] place-items-center rounded-full border-2 md:left-[11rem]",
-                current || incoming
+                active
                   ? "border-accent bg-background"
                   : "border-border-strong bg-background",
               )}
             >
-              {(current || incoming) && (
+              {active && (
                 <span className="size-[5px] animate-pulse rounded-full bg-accent" />
               )}
             </span>
@@ -75,7 +108,7 @@ export function ExperienceTimeline({
                   {job.role}
                 </h3>
                 {current && <Badge variant="accent">Current</Badge>}
-                {incoming && <Badge variant="accent">Incoming</Badge>}
+                {incoming && !current && <Badge variant="accent">Incoming</Badge>}
               </div>
 
               <p className="mt-1.5 text-[0.9375rem] text-muted">
