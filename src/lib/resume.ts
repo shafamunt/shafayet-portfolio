@@ -39,10 +39,11 @@ export type SkillGroup = {
 };
 
 /**
- * Single graduation string for the site struct, education block, and JSON-LD.
+ * Single graduation month/year for the site struct, education block, and JSON-LD.
  * Change this once — nowhere else may hardcode a graduation month/year.
  */
-export const expectedGraduation = "Expected May 2028";
+export const graduationMonthYear = "May 2029";
+export const expectedGraduation = `Expected ${graduationMonthYear}`;
 
 const MONTHS = [
   "jan",
@@ -66,6 +67,7 @@ const MONTHS = [
 function toSortKey(value: string): number {
   const text = value.trim().toLowerCase();
   if (text === "present" || text === "current") return Number.MAX_SAFE_INTEGER;
+  if (text === "incoming") return Number.MAX_SAFE_INTEGER - 1;
 
   const year = Number(/\d{4}/.exec(text)?.[0] ?? 0);
   const month = MONTHS.findIndex((m) => text.startsWith(m));
@@ -84,18 +86,52 @@ export function getExperience(): Experience[] {
 
 export const experience: Experience[] = [
   {
+    company: "Ford Motor Company",
+    role: "Incoming Systems and Core Architecture Intern",
+    start: "May 2027",
+    end: "Incoming",
+    location: "Dearborn, MI",
+    points: [
+      "Incoming intern joining the Systems and Core Architecture team for Summer 2027.",
+    ],
+    tech: ["Systems Architecture", "Automotive"],
+  },
+  {
+    company: "Multidisciplinary Design Program (MDP)",
+    role: "AI Hardware-in-the-Loop · J.B. Poindexter",
+    start: "Jan 2027",
+    end: "Dec 2027",
+    location: "Ann Arbor, MI",
+    url: "https://mdp.engin.umich.edu/",
+    points: [
+      "Selected for the MDP team building an AI-driven Hardware-in-the-Loop validation platform sponsored by J.B. Poindexter.",
+      "Contributing to platform architecture, tooling, and validation workflows from Winter through Fall 2027.",
+    ],
+    tech: ["AI", "Hardware-in-the-Loop", "Validation", "Embedded Systems"],
+  },
+  {
     company: "Darul Uloom Michigan",
     role: "Software Engineering Intern",
     start: "May 2026",
     end: "Present",
     location: "Warren, MI",
     points: [
-      "Built and shipped a role-based educational platform now in production with 250+ users across 5 access levels.",
-      "Designed a PostgreSQL schema (53 tables, 133 RLS policies) with access enforced at the row level.",
-      "Shipped 19 Supabase Edge Functions for auth, admissions, Stripe kiosk, push, and prayer sync.",
-      "Set up GitHub Actions CI with 937 Vitest tests gating every deploy.",
+      "Architected a PostgreSQL database with 30+ tables, Row-Level Security, and Supabase Edge Functions for an operational portal serving 70+ users across 5 role levels.",
+      "Established GitHub Actions CI/CD pipelines with 75+ automated test scripts to enforce code quality and deployment stability.",
     ],
-    tech: ["TypeScript", "React", "Supabase", "PostgreSQL", "Vite", "CI/CD"],
+    tech: ["TypeScript", "React", "PostgreSQL", "Supabase"],
+  },
+  {
+    company: "Michigan Embedded Systems Hub (MESH)",
+    role: "Authorized Laboratory Member",
+    start: "Jan 2026",
+    end: "Present",
+    location: "Ann Arbor, MI",
+    points: [
+      "Fabricated hardware using SMT and Through-Hole soldering techniques for microcontrollers and sensor breakout boards.",
+      "Designed schematics and multi-layer PCB layouts in Altium Designer, incorporating component footprints and power routing.",
+    ],
+    tech: ["PCB Design", "Altium", "SMT", "Through-Hole"],
   },
   {
     company: "University of Michigan - ITS",
@@ -111,28 +147,16 @@ export const experience: Experience[] = [
   },
   {
     company: "MRacing FSAE (Formula SAE Electric)",
-    role: "Vehicle Software · Instrumentation · Powertrain · Level 2 High Voltage (600V)",
+    role: "Vehicle Software & Powertrain Member",
     start: "Aug 2025",
-    end: "Present",
+    end: "Dec 2026",
     location: "Ann Arbor, MI",
     points: [
-      "Prototype photosensor-based lap detection on a breadboard for Formula SAE lap timing; conditioning, board bring-up, and bus integration still in progress.",
-      "Hold Level 2 High Voltage (600V) certification for safe maintenance around the car's 600V system; practice Altium layout toward a future sensing node.",
-      "Contribute to weekly CAN bus and embedded control design reviews (team process — not sole ownership of the vehicle bus).",
+      "Held Level 2 High Voltage Safety certification to perform maintenance and diagnostics on 600V electric vehicle powertrain systems.",
+      "Wrote firmware for an IR lap trigger, edge-detecting photosensor voltage drops on beam break to timestamp vehicle passing events over CAN bus.",
+      "Completed Altium Designer PCB layout training and participated in technical design reviews on embedded control strategies and vehicle telemetry.",
     ],
-    tech: ["C++", "Embedded Systems", "Sensors", "Altium", "PCB Design", "CAN Bus"],
-  },
-  {
-    company: "Michigan Embedded Systems Hub (MESH)",
-    role: "Member and Authorized Laboratory User",
-    start: "Jan 2026",
-    end: "Present",
-    location: "Ann Arbor, MI",
-    points: [
-      "Complete workshops on PCB design covering schematic capture, component footprint selection, and board layout.",
-      "Build hardware fabrication skills through hands-on SMT and Through-Hole soldering training.",
-    ],
-    tech: ["PCB Design", "Altium", "SMT", "Soldering"],
+    tech: ["C++", "Altium", "CAN"],
   },
 ];
 
@@ -145,8 +169,7 @@ export const education: Education[] = [
     location: "Ann Arbor, MI",
     details: [
       "GPA 3.5 · Dean's List",
-      "Coursework: Data Structures; Discrete Math; Intro to Programming (C++, MATLAB, Python); Differential Equations",
-      "In progress (Fall 2026): EECS 270 · Logic Design; PHYSICS 240/241 · Electricity & Magnetism + Lab",
+      "Coursework: EECS 370 (W27); EECS 215 (W27); EECS 270; EECS 280; EECS 203; PHYSICS 240; MATH 216; MATH 215",
     ],
   },
 ];
@@ -165,29 +188,35 @@ export const awards: Award[] = [
     date: "2025",
     location: "Ann Arbor, MI",
     description:
-      "Level 2 High Voltage (600V) certification for 600V system maintenance on MRacing FSAE's electric vehicle.",
+      "Level 2 High Voltage Safety certification for maintenance and diagnostics on 600V electric vehicle powertrain systems.",
   },
 ];
 
 export const skills: SkillGroup[] = [
   {
     label: "Languages",
-    items: ["C++", "Verilog", "Python", "MATLAB", "SQL", "TypeScript", "JavaScript"],
+    items: ["C/C++", "Verilog", "Python", "MATLAB", "SQL", "TypeScript", "JavaScript"],
   },
   {
-    label: "Hardware & CAD",
-    items: ["PCB Design", "Altium", "Soldering (SMT/Through-Hole)", "TinkerCAD", "PrusaSlicer"],
+    label: "Hardware & Protocols",
+    items: [
+      "CAN Bus",
+      "PCB Design (Altium)",
+      "SMT/Through-Hole Soldering",
+      "Oscilloscopes",
+      "Multimeters",
+    ],
   },
   {
-    label: "Frameworks & Tools",
-    items: ["CAN Bus", "Git", "CI/CD", "PostgreSQL", "React", "Supabase", "Vite"],
+    label: "Tools & Frameworks",
+    items: ["Git", "Docker", "PostgreSQL", "React", "Supabase", "PrusaSlicer"],
   },
   {
     label: "Certifications",
     items: [
       "Level 2 High Voltage (600V)",
-      "CompTIA IT Fundamentals Pro",
       "CompTIA Security Pro",
+      "CompTIA IT Fundamentals Pro",
     ],
   },
 ];

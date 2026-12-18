@@ -1,7 +1,7 @@
 import { Mail, FileText } from "lucide-react";
 
 import { GithubIcon, LinkedinIcon, type IconComponent } from "@/components/icons";
-import { expectedGraduation } from "@/lib/resume";
+import { expectedGraduation, graduationMonthYear } from "@/lib/resume";
 
 /**
  * Single source of truth for everything about *you*.
@@ -25,7 +25,7 @@ export type StructField = {
 };
 
 /** Tab / OG title. Keep in sync with what recruiters should see first. */
-export const documentTitle = "shafam.dev — Shafayet Muntasir";
+export const documentTitle = "shafam.dev - Shafayet Muntasir";
 
 /** Path under `public/`. Replace that one PDF to update every Resume link. */
 const resumePath = "/resume/shafayet-muntasir-resume.pdf";
@@ -36,17 +36,17 @@ export const site = {
   firstName: "Shafayet",
   title: "Computer Engineering Student & Embedded Builder",
   documentTitle,
-  headline: "Computer Engineering student seeking a Summer 2027 internship",
+  headline: "Computer Engineering student seeking a Summer 2028 internship",
   /** Meta description — short, recruiter-facing. */
   intro:
-    "Shafayet Muntasir — Computer Engineering at Michigan. Firmware, Formula SAE, and software that ships. Open for Summer 2027 embedded and automotive internships.",
+    "Shafayet Muntasir - Computer Engineering at Michigan. Incoming Ford SCA, MDP HIL, and software that ships. Open for Summer 2028 embedded and automotive internships.",
 
   /** Compact role stack under the hero intro — recruiter scan in one line. */
   roleStack: [
+    "Incoming Ford",
+    "MDP HIL",
     "SE Intern",
-    "MRacing DAQ",
     "ITS Shift Lead",
-    "MESH",
   ],
 
   /**
@@ -55,19 +55,7 @@ export const site = {
    * Keep out of the footer and About body so it is not repeated on every scroll.
    */
   openTo:
-    "Summer 2027 · embedded, firmware, and automotive internships · nationwide. I read everything.",
-
-  /**
-   * Homepage embed (not a background) — the scroll-down track film from the
-   * MRacing team site. Swap files under `public/videos/` to update.
-   */
-  showcaseVideo: {
-    src: "/videos/mracing-hero.mp4",
-    poster: "/videos/mracing-hero-poster.jpg",
-    caption: "MRacing FSAE team film (public team site).",
-    credit: "mracing.engin.umich.edu",
-    creditHref: "https://www.mracing.engin.umich.edu/",
-  },
+    "Summer 2028 · embedded, firmware, and automotive internships · nationwide. I read everything.",
 
   /**
    * Cycled under the hero name. Lead with the silicon line; keep the set short
@@ -75,8 +63,8 @@ export const site = {
    */
   headlinePhrases: [
     "building where software meets silicon.",
-    "writing firmware for a Formula SAE car.",
     "shipping platforms schools actually use.",
+    "validating hardware in the loop.",
   ],
 
   location: "Ann Arbor, MI",
@@ -87,20 +75,21 @@ export const site = {
   structFields: [
     { type: "std::string", name: "major", value: "Computer Engineering" },
     { type: "std::string", name: "school", value: "University of Michigan" },
-    { type: "std::string", name: "target", value: "Summer 2027 internship" },
+    { type: "std::string", name: "graduation", value: graduationMonthYear },
+    { type: "std::string", name: "target", value: "Summer 2028" },
     { type: "std::string", name: "focus", value: "Embedded · Firmware · Automotive" },
     {
       type: "std::vector<std::string>",
       name: "now",
-      value: ["MRacing DAQ", "SE intern", "MESH"],
+      value: ["Ford SCA", "MDP HIL", "SE intern"],
     },
   ] satisfies StructField[],
 
   // ── About page bio (personal — role chronology lives on /experience) ───
   bio: [
-    "I'm a Computer Engineering student at the University of Michigan. I like the path from a breadboard or schema to something that has to work on Monday — lap-trigger sensing on MRacing FSAE, a school platform in production, and board practice at MESH.",
-    "Away from course projects: Formula SAE design reviews, ITS shift lead work, and figuring out what belongs on a board versus in software. Roles and dates are on Experience; this page is the rest of it.",
-    "Ann Arbor, MI — shafam@umich.edu.",
+    "I'm a Computer Engineering student at the University of Michigan. I like the path from a breadboard or schema to something that has to work on Monday: a school platform in production, board practice at MESH, and hardware-in-the-loop work ahead with MDP.",
+    "Away from course projects: Ford SCA incoming, ITS shift lead work, and figuring out what belongs on a board versus in software. Roles and dates are on Experience; this page is the rest of it.",
+    "Ann Arbor, MI. shafam@umich.edu.",
   ],
   // ── URLs ────────────────────────────────────────────────────────────────
   /** No trailing slash. Overridden by NEXT_PUBLIC_SITE_URL in production. */
@@ -144,10 +133,10 @@ export const site = {
   blog: {
     title: "An open record.",
     intro:
-      "A personal blog — things I want to write down: builds, Ann Arbor life, whatever sticks.",
+      "A personal blog for things I want to write down: builds, Ann Arbor life, whatever sticks.",
     introMore: [
-      "This is not a resume dump. /projects stays the hiring surface; /blog is for the rest of it — unfinished thoughts, status notes, and anything I feel like posting.",
-      "Categories are freeform. Invent a label when you need one. The email list below is optional and infrequent — demo mode until a list provider is wired.",
+      "This is not a resume dump. Projects stays the hiring surface; the blog is for the rest of it: unfinished thoughts, status notes, and anything I feel like posting.",
+      "Categories are freeform. Invent a label when you need one. The email list below is optional and infrequent.",
     ],
   },
   newsletter: {

@@ -28,7 +28,7 @@ export function BlogExplorer({ posts }: { posts: WritingPost[] }) {
     return (
       <EmptyState
         title="No posts yet"
-        hint="Copy content/blog/_TEMPLATE.mdx, write whatever you want, and it shows up here."
+        hint="New writing will show up here when it is ready."
       />
     );
   }

@@ -7,7 +7,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function formatYear(year: number | [number, number]) {
-  return Array.isArray(year) ? `${year[0]}—${year[1]}` : String(year);
+  return Array.isArray(year) ? `${year[0]} to ${year[1]}` : String(year);
 }
 
 /** Strip protocol and trailing slash so links read as `github.com/user/repo`. */

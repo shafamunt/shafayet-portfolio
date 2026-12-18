@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   description:
-    "Embedded systems and hardware roles at Darul Uloom Michigan, MRacing FSAE (Level 2 High Voltage (600V)), Michigan ITS, and MESH — plus education at U-M.",
+    "Incoming Ford Systems and Core Architecture internship, MDP HIL with J.B. Poindexter, Darul Uloom Michigan, Michigan ITS, and MESH, plus education at U-M.",
 };
 
 export default function ExperiencePage() {
@@ -64,7 +64,7 @@ export default function ExperiencePage() {
                 <div className="mb-3 flex items-center gap-2">
                   <GraduationCap className="size-4 text-accent" strokeWidth={1.75} />
                   <p className="font-mono text-xs uppercase tracking-widest text-subtle">
-                    {entry.start} — {entry.end}
+                    {entry.start} to {entry.end}
                   </p>
                 </div>
                 <p className="font-display text-2xl text-foreground">{entry.school}</p>

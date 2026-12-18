@@ -11,7 +11,7 @@ import { z } from "zod";
 
 export const imageSchema = z.object({
   src: z.string().min(1),
-  alt: z.string().min(1, "alt text is required — it is read by screen readers"),
+  alt: z.string().min(1, "alt text is required; it is read by screen readers"),
   caption: z.string().optional(),
   /**
    * Shown in the UI when the file at `src` is missing. Drop the real image

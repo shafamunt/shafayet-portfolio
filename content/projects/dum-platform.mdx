@@ -1,12 +1,12 @@
 ---
 title: Darul Uloom Michigan Platform
-summary: Production role-based school platform — schema, RLS, Edge Functions, and 937 CI tests gating deploys for 250+ users.
+summary: Production role-based school platform with schema, RLS, Edge Functions, and 937 CI tests gating deploys for 250+ users.
 description: >-
   Software engineering intern: React + Supabase school platform with PostgreSQL
   Row-Level Security, Edge Functions for auth and privileged ops, and GitHub
   Actions tests before every deploy. Public surfaces: safapp.org and arshad.guide.
 year: 2026
-role: SE intern — full-stack
+role: SE intern · full-stack
 status: live
 featured: true
 order: 10
@@ -38,17 +38,17 @@ links:
 cover:
   src: /images/projects/dum-platform/cover.jpg
   alt: Arshad Darul Uloom Michigan portal chooser for madrasa and masjid
-  caption: Arshad community hub — madrasa and masjid portals (signed-out).
+  caption: Arshad community hub. Madrasa and masjid portals (signed-out).
 gallery:
   - src: /images/projects/dum-platform/ui-madrasa-login.jpg
     alt: Arshad madrasa sign-in for Darul Uloom Michigan
     caption: Madrasa sign-in on arshad.guide (signed-out).
   - src: /images/projects/dum-platform/ui-community.jpg
     alt: Arshad community selector listing Darul Uloom Michigan
-    caption: Community select — Darul Uloom Michigan.
+    caption: Community select. Darul Uloom Michigan.
   - src: /images/projects/dum-platform/ui-portals.jpg
     alt: SAF marketing page with Arshad and donation UI previews
-    caption: SAF marketing — production UI components in device frames.
+    caption: SAF marketing. Production UI components in device frames.
 draft: false
 ---
 
@@ -64,21 +64,21 @@ public surfaces are [safapp.org](https://safapp.org) and
 
 - **Employer:** Darul Uloom Michigan (Warren, MI)  
 - **Product:** Arshad on the SAF platform  
-- **Role:** Software engineering intern (May 2026 – present)  
+- **Role:** Software engineering intern (May 2026 to present)  
 - **Owned:** Postgres schema + RLS, Edge Functions, role-differentiated React UI,
   GitHub Actions CI  
 
 ## Architecture
 
 ```
-React (Vite) — five role-differentiated UIs
+React (Vite). Five role-differentiated UIs
         │
         ▼
-19 Edge Functions — auth, admissions, Stripe kiosk, push, prayer sync
+19 Edge Functions. Auth, admissions, Stripe kiosk, push, prayer sync
         │
         ▼
 PostgreSQL (53 tables, 133 RLS policies in schema.sql)
-GitHub Actions verify — 937 Vitest tests gate every deploy
+GitHub Actions verify. 937 Vitest tests gate every deploy
 ```
 
 ## Technical decisions
@@ -90,7 +90,7 @@ missing UI check cannot casually leak another role's rows.
 writes off the client.
 
 **3. Block deploys with tests.** **937** Vitest tests in the `verify` job
-(`npm run test` in `saf-web/`) before ship — same gate as typecheck, lint,
+(`npm run test` in `saf-web/`) before ship, same gate as typecheck, lint,
 production build, and secret scan.
 
 ## Validation
@@ -101,6 +101,6 @@ green (**937**/937) before deploy.
 ## Limitations
 
 Gallery shows signed-out Arshad / SAF surfaces. Authenticated grading and
-attendance with synthetic demo records are not published here yet — those need
+attendance with synthetic demo records are not published here yet. Those need
 a controlled demo export. Schema counts above are from `supabase/schema.sql`
 (53 tables, 133 policies); live DB may diverge.

@@ -9,16 +9,16 @@ export default function HomePage() {
       <div className="landing-copy">
         <p>
           I&apos;m a Computer Engineering student at the University of Michigan. I&apos;ve shipped a
-          school platform now in production with 250+ users, and I write firmware and sensing code for
-          MRacing Formula SAE.
+          school platform now in production, and I&apos;m incoming to Ford Systems and Core
+          Architecture for Summer 2027, with MDP hardware-in-the-loop work alongside that.
         </p>
         <p>
-          I&apos;m looking for a Summer 2027 internship in embedded systems, firmware, or automotive
-          software — anywhere that software has to meet silicon.
+          I&apos;m looking for a Summer 2028 internship in embedded systems, firmware, or automotive
+          software - anywhere that software has to meet silicon.
         </p>
         <p>
-          Happy to walk through what I&apos;ve built, what I&apos;m learning on the car, and where I want
-          to grow.{" "}
+          Happy to walk through what I&apos;ve built, what I&apos;m learning next, and where I want to
+          grow.{" "}
           <a className="inline-link" href={`mailto:${site.email}`}>
             Email me
           </a>
@@ -36,7 +36,7 @@ export default function HomePage() {
             rel="noopener noreferrer"
             aria-label="Shafayet Muntasir on LinkedIn (opens in a new tab)"
           >
-            <span>— Shafayet</span>
+            <span>- Shafayet</span>
             <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
               <path
                 fill="currentColor"

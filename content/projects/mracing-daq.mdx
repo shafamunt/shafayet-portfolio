@@ -1,75 +1,73 @@
 ---
 title: Photosensor Lap-Trigger DAQ
-summary: Breadboard lap-trigger sensing for MRacing FSAE — path from a start/finish beam break toward a timestamp the car can use.
+summary: Breadboard lap-trigger sensing for MRacing FSAE. Path from a start/finish beam break toward a timestamp the car can use.
 description: >-
-  Prototyping photosensor-based lap detection on the bench for Michigan Formula
-  SAE Electric, learning harness and review process, Level 2 High Voltage (600V)
-  certified. Conditioning, board bring-up, and bus integration are still ahead.
+  IR lap-trigger firmware for Michigan Formula SAE Electric. Photosensor beam
+  break to CAN timestamps, Level 2 High Voltage (600V) certified, Altium and
+  design-review work on embedded control and telemetry.
 year: [2025, 2026]
-role: MRacing — instrumentation
-status: in-progress
-featured: true
-order: 20
-size: md
+role: MRacing · vehicle software & powertrain
+status: archived
+featured: false
+order: 80
+size: sm
 tech:
   - C++
-  - Embedded Systems
-  - Sensors
   - Altium
+  - CAN
+  - Sensors
   - PCB Design
-  - CAN Bus
-metricsLabel: Current status
+metricsLabel: Outcomes
 metrics:
-  - label: Prototype stage
-    value: Breadboard
-  - label: Sensing path
-    value: In progress
-  - label: Bus integration
-    value: Not yet
+  - label: Prototype
+    value: IR lap trigger
+  - label: HV cert
+    value: Level 2 (600V)
+  - label: Bus
+    value: CAN
 highlights:
-  - Breadboard photosensor setup aimed at detecting a vehicle pass at the line
-  - Level 2 High Voltage (600V) certification for safe work on the EV
-  - Weekly CAN / embedded design reviews (contributor, not sole owner)
+  - Firmware for an IR lap trigger. Photosensor beam break to CAN timestamps
+  - Level 2 High Voltage Safety certification for 600V EV powertrain work
+  - Altium PCB training and embedded control / telemetry design reviews
 links:
   - label: MRacing team site
     href: https://www.mracing.engin.umich.edu/
 cover:
   src: /images/projects/mracing-daq/signal-path.png
   alt: Proposed signal path from photosensor through conditioning and MCU to the vehicle bus
-  caption: Proposed architecture — implemented (left) vs planned (right).
+  caption: Proposed architecture. Implemented (left) vs planned (right).
   fit: contain
 gallery:
   - src: /images/projects/mracing-daq/team-car-track.jpg
     alt: MRacing Formula SAE electric car on track
-    caption: Team context — MRacing FSAE car (public team photo).
+    caption: Team context. MRacing FSAE car (public team photo).
 draft: false
 ---
 
-## Problem and current status
+## Problem and status
 
 Lap times help only if the car can capture a pass at the start/finish line and
-fold that event into telemetry. I am working on the sensing end on
-[MRacing FSAE](https://www.mracing.engin.umich.edu/).
+fold that event into telemetry. On [MRacing FSAE](https://www.mracing.engin.umich.edu/)
+I wrote firmware for an IR lap trigger that edge-detects photosensor voltage
+drops on beam break and timestamps vehicle passes over CAN.
 
-**Implemented so far:** breadboard photosensor experimentation and design-review
-participation. **Planned:** signal conditioning, a board that latches time, and
-publish onto the vehicle bus. I have not implemented the full system.
+**Also:** Level 2 High Voltage Safety certification for 600V powertrain work,
+Altium PCB layout training, and technical design reviews on embedded control
+and vehicle telemetry.
 
 ## Role
 
-Aug 2025 – present · vehicle software / instrumentation support · Level 2 HV
-(600V) credential for EV work. Harness strategy and bus conventions are shared
-team ownership.
+Aug 2025 to Dec 2026 · vehicle software & powertrain · Level 2 HV (600V). Shared
+team ownership of harness strategy and bus conventions.
 
-## Target signal path
+## Signal path
 
 ```
-photosensor  →  conditioning  →  MCU edge/timestamp  →  vehicle bus
-   [bench today]     [planned]         [planned]           [planned]
+photosensor  →  edge detect / timestamp  →  CAN bus
 ```
 
 ## Limitations
 
-No personal bench photo of the photosensor prototype is published yet — that
+No personal bench photo of the photosensor prototype is published yet. That
 asset still needs to be supplied. The car image is team context, not evidence of
 the DAQ hardware.

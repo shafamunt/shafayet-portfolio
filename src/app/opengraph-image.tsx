@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 /** Social preview card, generated at build time. */
 export const dynamic = "force-static";
-export const alt = `${site.name} — Summer 2027 internship`;
+export const alt = `${site.name} - Summer 2028 internship`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -41,7 +41,7 @@ export default function OpenGraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: 20, maxWidth: 780 }}>
           <div style={{ fontSize: 52, color: "#ffffff", lineHeight: 1.2, fontWeight: 400 }}>
-            Computer Engineering at Michigan. Looking for Summer 2027.
+            Computer Engineering at Michigan. Looking for Summer 2028.
           </div>
           <div style={{ fontSize: 28, color: "#aaaaaa" }}>{site.name}</div>
         </div>

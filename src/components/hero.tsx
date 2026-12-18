@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 export function Hero() {
   return (
     <section className="relative overflow-hidden">
-      {/* Soft accent wash — film lives below selected projects, not in the hero. */}
+      {/* Soft accent wash behind the hero composition. */}
       <div
         aria-hidden
         className="pointer-events-none absolute -top-32 left-1/2 h-[28rem] w-[56rem] -translate-x-1/2 rounded-full opacity-30 blur-3xl [background:radial-gradient(ellipse_at_center,var(--color-accent-soft),transparent_65%)]"

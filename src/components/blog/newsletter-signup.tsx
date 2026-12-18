@@ -67,7 +67,7 @@ export function NewsletterSignup({
       setServerError(data.error ?? "Could not subscribe right now.");
       setStatus("error");
     } catch {
-      setServerError("Network error — check your connection and try again.");
+      setServerError("Network error. Check your connection and try again.");
       setStatus("error");
     }
   }
@@ -96,8 +96,8 @@ export function NewsletterSignup({
             </p>
             <p className="mx-auto mt-2 max-w-md text-sm text-muted">
               {wasDemo
-                ? `The email list is still in demo mode — no address was stored. Wire BUTTONDOWN_API_KEY when you are ready to collect for real.`
-                : `Expect infrequent posts — not a daily drip.`}
+                ? `This signup is still in preview, so your address was not stored yet.`
+                : `Expect infrequent posts, not a daily drip.`}
             </p>
             <Button
               variant="ghost"
