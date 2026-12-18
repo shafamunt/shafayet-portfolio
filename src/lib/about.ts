@@ -47,6 +47,12 @@ export const interests: Interest[] = [
     detail:
       "MDP with J.B. Poindexter — AI-driven hardware-in-the-loop system, Winter–Fall 2027.",
   },
+  {
+    emoji: "🛠️",
+    label: "Hardware help desk",
+    detail:
+      "Shift lead at Michigan ITS — escalations, mentoring, and keeping the floor moving.",
+  },
 ];
 
 /**

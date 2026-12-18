@@ -81,7 +81,7 @@ export default function HomePage() {
           eyebrow="Experience"
           title="Roles & teams."
           titleId="experience-heading"
-          description="Incoming Ford SCA internship, Darul Uloom SE intern, MESH lab, and MRacing FSAE."
+          description="Incoming Ford SCA internship, Darul Uloom, Michigan ITS, MESH, and MRacing FSAE."
           action={{ label: "Full experience", href: "/experience" }}
         />
         <ExperienceTimeline experience={getExperience()} compact />
