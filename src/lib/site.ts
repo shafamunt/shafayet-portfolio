@@ -87,8 +87,8 @@ export const site = {
 
   // ── About page bio (personal — role chronology lives on /experience) ───
   bio: [
-    "I'm a Computer Engineering student at the University of Michigan. I like the path from a breadboard or schema to something that has to work on Monday — lap-trigger sensing on MRacing FSAE, a school platform in production, and board practice at MESH.",
-    "Away from course projects: MDP HIL with J.B. Poindexter, ITS shift lead work, and figuring out what belongs on a board versus in software. Roles and dates are on Experience; this page is the rest of it.",
+    "I'm a Computer Engineering student at the University of Michigan. I like the path from a breadboard or schema to something that has to work on Monday — a school platform in production, board practice at MESH, and hardware-in-the-loop work ahead with MDP.",
+    "Away from course projects: Ford SCA incoming, ITS shift lead work, and figuring out what belongs on a board versus in software. Roles and dates are on Experience; this page is the rest of it.",
     "Ann Arbor, MI — shafam@umich.edu.",
   ],
   // ── URLs ────────────────────────────────────────────────────────────────

@@ -24,10 +24,10 @@ export type Watch = {
 
 export const interests: Interest[] = [
   {
-    emoji: "🏎️",
-    label: "Formula SAE",
+    emoji: "🧪",
+    label: "HIL validation",
     detail:
-      "IR lap-trigger firmware and Level 2 High Voltage (600V) work on Michigan's electric race car — photosensor to CAN, design reviews.",
+      "MDP with J.B. Poindexter — AI-driven hardware-in-the-loop system, Winter–Fall 2027.",
   },
   {
     emoji: "🔌",
@@ -42,16 +42,16 @@ export const interests: Interest[] = [
       "A school platform staff and students actually log into — production ops, not a demo weekend.",
   },
   {
-    emoji: "🧪",
-    label: "HIL validation",
-    detail:
-      "MDP with J.B. Poindexter — AI-driven hardware-in-the-loop system, Winter–Fall 2027.",
-  },
-  {
     emoji: "🛠️",
     label: "Hardware help desk",
     detail:
       "Shift lead at Michigan ITS — escalations, mentoring, and keeping the floor moving.",
+  },
+  {
+    emoji: "🏎️",
+    label: "Formula SAE",
+    detail:
+      "Past MRacing work — IR lap-trigger firmware and Level 2 High Voltage (600V) on the EV.",
   },
 ];
 

@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   description:
-    "Incoming Ford Systems and Core Architecture internship, Darul Uloom Michigan, Michigan ITS, MESH, and MRacing FSAE — plus education at U-M.",
+    "Incoming Ford Systems and Core Architecture internship, Darul Uloom Michigan, Michigan ITS, and MESH — plus education at U-M.",
 };
 
 export default function ExperiencePage() {

@@ -35,7 +35,7 @@ export default function HomePage() {
           eyebrow="Projects"
           title="Selected builds."
           titleId="work-heading"
-          description="MDP HIL validation platform, production school platform, and MRacing lap-trigger work — completed vs in-progress labeled on each card."
+          description="MDP HIL validation platform and production school builds — completed vs in-progress labeled on each card."
           action={{ label: "All projects", href: "/projects" }}
         />
 
@@ -81,7 +81,7 @@ export default function HomePage() {
           eyebrow="Experience"
           title="Roles & teams."
           titleId="experience-heading"
-          description="Incoming Ford SCA internship, Darul Uloom, Michigan ITS, MESH, and MRacing FSAE."
+          description="Incoming Ford SCA internship, Darul Uloom, Michigan ITS, and MESH."
           action={{ label: "Full experience", href: "/experience" }}
         />
         <ExperienceTimeline experience={getExperience()} compact />
