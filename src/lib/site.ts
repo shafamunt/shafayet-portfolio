@@ -25,7 +25,7 @@ export type StructField = {
 };
 
 /** Tab / OG title. Keep in sync with what recruiters should see first. */
-export const documentTitle = "Shafayet Muntasir — Embedded · Firmware · Summer 2027";
+export const documentTitle = "shafam.dev — Shafayet Muntasir";
 
 /** Path under `public/`. Replace that one PDF to update every Resume link. */
 const resumePath = "/resume/shafayet-muntasir-resume.pdf";
@@ -36,10 +36,10 @@ export const site = {
   firstName: "Shafayet",
   title: "Computer Engineering Student & Embedded Builder",
   documentTitle,
-  headline: "Building where software meets silicon.",
-  /** Short hero line — details live in the struct and case studies, not repeated prose. */
+  headline: "Computer Engineering student seeking a Summer 2027 internship",
+  /** Meta description — short, recruiter-facing. */
   intro:
-    "Computer Engineering at Michigan. Firmware, hardware, and software that ships — open for Summer 2027 internships.",
+    "Shafayet Muntasir — Computer Engineering at Michigan. Firmware, Formula SAE, and software that ships. Open for Summer 2027 embedded and automotive internships.",
 
   /** Compact role stack under the hero intro — recruiter scan in one line. */
   roleStack: [

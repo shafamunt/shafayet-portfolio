@@ -29,8 +29,15 @@ const nextConfig: NextConfig = {
   ...(!staticExport
     ? {
         redirects: async () => [
-          { source: "/writing", destination: "/blog", permanent: true },
-          { source: "/writing/:slug", destination: "/blog/:slug", permanent: true },
+          { source: "/writing", destination: "/", permanent: true },
+          { source: "/writing/:slug", destination: "/", permanent: true },
+          { source: "/blog", destination: "/", permanent: true },
+          { source: "/blog/:slug", destination: "/", permanent: true },
+          { source: "/projects", destination: "/", permanent: true },
+          { source: "/projects/:slug", destination: "/", permanent: true },
+          { source: "/experience", destination: "/", permanent: true },
+          { source: "/about", destination: "/", permanent: true },
+          { source: "/contact", destination: "/", permanent: true },
         ],
       }
     : {}),
