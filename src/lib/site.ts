@@ -46,7 +46,7 @@ export const site = {
     "Incoming Ford",
     "MDP HIL",
     "SE Intern",
-    "MRacing DAQ",
+    "ITS Shift Lead",
   ],
 
   /**
@@ -63,8 +63,8 @@ export const site = {
    */
   headlinePhrases: [
     "building where software meets silicon.",
-    "writing firmware for a Formula SAE car.",
     "shipping platforms schools actually use.",
+    "validating hardware in the loop.",
   ],
 
   location: "Ann Arbor, MI",
@@ -81,7 +81,7 @@ export const site = {
     {
       type: "std::vector<std::string>",
       name: "now",
-      value: ["Ford SCA", "MDP HIL", "MRacing"],
+      value: ["Ford SCA", "MDP HIL", "SE intern"],
     },
   ] satisfies StructField[],
 
