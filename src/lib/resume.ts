@@ -42,7 +42,7 @@ export type SkillGroup = {
  * Single graduation month/year for the site struct, education block, and JSON-LD.
  * Change this once — nowhere else may hardcode a graduation month/year.
  */
-export const graduationMonthYear = "May 2028";
+export const graduationMonthYear = "May 2029";
 export const expectedGraduation = `Expected ${graduationMonthYear}`;
 
 const MONTHS = [
@@ -90,6 +90,7 @@ export const experience: Experience[] = [
     role: "Incoming Systems and Core Architecture Intern",
     start: "May 2027",
     end: "Incoming",
+    location: "Dearborn, MI",
     points: [
       "Incoming intern joining the Systems and Core Architecture team for Summer 2027.",
     ],
