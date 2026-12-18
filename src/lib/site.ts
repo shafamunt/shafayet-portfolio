@@ -1,7 +1,7 @@
 import { Mail, FileText } from "lucide-react";
 
 import { GithubIcon, LinkedinIcon, type IconComponent } from "@/components/icons";
-import { expectedGraduation } from "@/lib/resume";
+import { expectedGraduation, graduationMonthYear } from "@/lib/resume";
 
 /**
  * Single source of truth for everything about *you*.
@@ -25,7 +25,7 @@ export type StructField = {
 };
 
 /** Tab / OG title. Keep in sync with what recruiters should see first. */
-export const documentTitle = "Shafayet Muntasir — Embedded · Firmware · Summer 2027";
+export const documentTitle = "Shafayet Muntasir — Embedded · Firmware · Summer 2028";
 
 /** Path under `public/`. Replace that one PDF to update every Resume link. */
 const resumePath = "/resume/shafayet-muntasir-resume.pdf";
@@ -39,14 +39,14 @@ export const site = {
   headline: "Building where software meets silicon.",
   /** Short hero line — details live in the struct and case studies, not repeated prose. */
   intro:
-    "Computer Engineering at Michigan. Firmware, hardware, and software that ships — open for Summer 2027 internships.",
+    "Computer Engineering at Michigan. Firmware, hardware, and software that ships — open for Summer 2028 internships.",
 
   /** Compact role stack under the hero intro — recruiter scan in one line. */
   roleStack: [
+    "Incoming Ford",
+    "MDP HIL",
     "SE Intern",
-    "MRacing DAQ",
     "ITS Shift Lead",
-    "MESH",
   ],
 
   /**
@@ -55,19 +55,7 @@ export const site = {
    * Keep out of the footer and About body so it is not repeated on every scroll.
    */
   openTo:
-    "Summer 2027 · embedded, firmware, and automotive internships · nationwide. I read everything.",
-
-  /**
-   * Homepage embed (not a background) — the scroll-down track film from the
-   * MRacing team site. Swap files under `public/videos/` to update.
-   */
-  showcaseVideo: {
-    src: "/videos/mracing-hero.mp4",
-    poster: "/videos/mracing-hero-poster.jpg",
-    caption: "MRacing FSAE team film (public team site).",
-    credit: "mracing.engin.umich.edu",
-    creditHref: "https://www.mracing.engin.umich.edu/",
-  },
+    "Summer 2028 · embedded, firmware, and automotive internships · nationwide. I read everything.",
 
   /**
    * Cycled under the hero name. Lead with the silicon line; keep the set short
@@ -75,8 +63,8 @@ export const site = {
    */
   headlinePhrases: [
     "building where software meets silicon.",
-    "writing firmware for a Formula SAE car.",
     "shipping platforms schools actually use.",
+    "validating hardware in the loop.",
   ],
 
   location: "Ann Arbor, MI",
@@ -87,19 +75,20 @@ export const site = {
   structFields: [
     { type: "std::string", name: "major", value: "Computer Engineering" },
     { type: "std::string", name: "school", value: "University of Michigan" },
-    { type: "std::string", name: "target", value: "Summer 2027 internship" },
+    { type: "std::string", name: "graduation", value: graduationMonthYear },
+    { type: "std::string", name: "target", value: "Summer 2028" },
     { type: "std::string", name: "focus", value: "Embedded · Firmware · Automotive" },
     {
       type: "std::vector<std::string>",
       name: "now",
-      value: ["MRacing DAQ", "SE intern", "MESH"],
+      value: ["Ford SCA", "MDP HIL", "SE intern"],
     },
   ] satisfies StructField[],
 
   // ── About page bio (personal — role chronology lives on /experience) ───
   bio: [
     "I'm a Computer Engineering student at the University of Michigan. I like the path from a breadboard or schema to something that has to work on Monday — lap-trigger sensing on MRacing FSAE, a school platform in production, and board practice at MESH.",
-    "Away from course projects: Formula SAE design reviews, ITS shift lead work, and figuring out what belongs on a board versus in software. Roles and dates are on Experience; this page is the rest of it.",
+    "Away from course projects: MDP HIL with J.B. Poindexter, ITS shift lead work, and figuring out what belongs on a board versus in software. Roles and dates are on Experience; this page is the rest of it.",
     "Ann Arbor, MI — shafam@umich.edu.",
   ],
   // ── URLs ────────────────────────────────────────────────────────────────

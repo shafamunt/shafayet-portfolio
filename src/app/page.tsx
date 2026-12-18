@@ -11,7 +11,6 @@ import { Reveal } from "@/components/motion/reveal";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
 import { buttonVariants } from "@/components/ui/button";
-import { VideoEmbed } from "@/components/video-embed";
 import { getAllProjects, getAllTech, getFeaturedProjects } from "@/lib/content";
 import { getHomeMoments } from "@/lib/photos";
 import { getExperience } from "@/lib/resume";
@@ -36,7 +35,7 @@ export default function HomePage() {
           eyebrow="Projects"
           title="Selected builds."
           titleId="work-heading"
-          description="Production school platform, FPGA calculator, and MRacing lap-trigger work in progress — completed vs in-progress labeled on each card."
+          description="MDP HIL validation platform, production school platform, and MRacing lap-trigger work — completed vs in-progress labeled on each card."
           action={{ label: "All projects", href: "/projects" }}
         />
 
@@ -77,30 +76,12 @@ export default function HomePage() {
         </section>
       )}
 
-      <section className="container-page py-10 md:py-14" aria-labelledby="track-film-heading">
-        <SectionHeading
-          eyebrow="Team context"
-          title="MRacing on track."
-          titleId="track-film-heading"
-          description="Public team film for competition context — not a demo of my lap-trigger prototype."
-        />
-        <Reveal>
-          <VideoEmbed
-            src={site.showcaseVideo.src}
-            poster={site.showcaseVideo.poster}
-            caption={site.showcaseVideo.caption}
-            credit={site.showcaseVideo.credit}
-            creditHref={site.showcaseVideo.creditHref}
-          />
-        </Reveal>
-      </section>
-
       <section className="container-page py-12 md:py-16" aria-labelledby="experience-heading">
         <SectionHeading
           eyebrow="Experience"
           title="Roles & teams."
           titleId="experience-heading"
-          description="Darul Uloom internship, Michigan ITS shift lead, MRacing FSAE, and MESH lab training."
+          description="Incoming Ford SCA internship, Darul Uloom, Michigan ITS, MESH, and MRacing FSAE."
           action={{ label: "Full experience", href: "/experience" }}
         />
         <ExperienceTimeline experience={getExperience()} compact />
@@ -133,7 +114,7 @@ export default function HomePage() {
             />
             <p className="eyebrow relative mb-5">Contact</p>
             <h2 className="relative mx-auto max-w-3xl font-display text-display-md font-semibold text-foreground">
-              Summer 2027 — let&apos;s talk.
+              Summer 2028 — let&apos;s talk.
             </h2>
             <p className="relative mx-auto mt-5 max-w-lg text-lead text-muted">
               {site.openTo} Email{" "}
