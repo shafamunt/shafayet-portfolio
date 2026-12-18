@@ -12,7 +12,9 @@
     "photos:optimize": "node scripts/optimize-photos.ts",
     "icons:build": "node scripts/make-icons.ts",
     "covers:build": "node scripts/generate-covers.mjs",
-    "deploy:pages": "node scripts/deploy-pages.mjs"
+    "deploy:pages": "node scripts/deploy-pages.mjs",
+    "coaching:dev": "npm run dev --prefix coaching",
+    "coaching:build": "npm run build --prefix coaching"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.7.1",

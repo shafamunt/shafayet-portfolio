@@ -4,15 +4,20 @@ Portfolio for **Shafayet Muntasir**. Next.js App Router, TypeScript, Tailwind v4
 
 Warm oxide / copper visual system — Syne + Outfit, instrument-line background, dark-first.
 
+A **separate** internship coaching product (**Cold Apply**) lives in [`coaching/`](coaching/) and should deploy as its own Vercel project + domain. See [`coaching/README.md`](coaching/README.md).
+
 ```bash
 npm install
-npm run dev          # http://localhost:3000
+npm run dev          # portfolio → http://localhost:3000
+npm run coaching:dev # coaching → http://localhost:3001
 ```
 
 | Script | What it does |
 | --- | --- |
-| `npm run dev` | Dev server |
-| `npm run build` | Production build |
+| `npm run dev` | Portfolio dev server |
+| `npm run coaching:dev` | Coaching site dev server (port 3001) |
+| `npm run build` | Portfolio production build |
+| `npm run coaching:build` | Coaching production build |
 | `npm start` | Serve the production build |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | ESLint |
