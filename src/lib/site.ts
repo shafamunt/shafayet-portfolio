@@ -25,7 +25,7 @@ export type StructField = {
 };
 
 /** Tab / OG title. Keep in sync with what recruiters should see first. */
-export const documentTitle = "Shafayet Muntasir — Embedded · Firmware · Summer 2028";
+export const documentTitle = "Shafayet Muntasir · Embedded · Firmware · Summer 2028";
 
 /** Path under `public/`. Replace that one PDF to update every Resume link. */
 const resumePath = "/resume/shafayet-muntasir-resume.pdf";
@@ -39,7 +39,7 @@ export const site = {
   headline: "Building where software meets silicon.",
   /** Short hero line — details live in the struct and case studies, not repeated prose. */
   intro:
-    "Computer Engineering at Michigan. Firmware, hardware, and software that ships — open for Summer 2028 internships.",
+    "Computer Engineering at Michigan. Firmware, hardware, and software that ships. Open for Summer 2028 internships.",
 
   /** Compact role stack under the hero intro — recruiter scan in one line. */
   roleStack: [
@@ -87,9 +87,9 @@ export const site = {
 
   // ── About page bio (personal — role chronology lives on /experience) ───
   bio: [
-    "I'm a Computer Engineering student at the University of Michigan. I like the path from a breadboard or schema to something that has to work on Monday — a school platform in production, board practice at MESH, and hardware-in-the-loop work ahead with MDP.",
+    "I'm a Computer Engineering student at the University of Michigan. I like the path from a breadboard or schema to something that has to work on Monday: a school platform in production, board practice at MESH, and hardware-in-the-loop work ahead with MDP.",
     "Away from course projects: Ford SCA incoming, ITS shift lead work, and figuring out what belongs on a board versus in software. Roles and dates are on Experience; this page is the rest of it.",
-    "Ann Arbor, MI — shafam@umich.edu.",
+    "Ann Arbor, MI. shafam@umich.edu.",
   ],
   // ── URLs ────────────────────────────────────────────────────────────────
   /** No trailing slash. Overridden by NEXT_PUBLIC_SITE_URL in production. */
@@ -133,10 +133,10 @@ export const site = {
   blog: {
     title: "An open record.",
     intro:
-      "A personal blog — things I want to write down: builds, Ann Arbor life, whatever sticks.",
+      "A personal blog for things I want to write down: builds, Ann Arbor life, whatever sticks.",
     introMore: [
-      "This is not a resume dump. /projects stays the hiring surface; /blog is for the rest of it — unfinished thoughts, status notes, and anything I feel like posting.",
-      "Categories are freeform. Invent a label when you need one. The email list below is optional and infrequent — demo mode until a list provider is wired.",
+      "This is not a resume dump. Projects stays the hiring surface; the blog is for the rest of it: unfinished thoughts, status notes, and anything I feel like posting.",
+      "Categories are freeform. Invent a label when you need one. The email list below is optional and infrequent.",
     ],
   },
   newsletter: {

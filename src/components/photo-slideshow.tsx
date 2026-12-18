@@ -57,7 +57,7 @@ export function PhotoSlideshow({ photos }: { photos: Photo[] }) {
       <div className="rounded-card border border-dashed border-border-strong px-6 py-14 text-center">
         <p className="font-display text-xl text-foreground">No photos yet</p>
         <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-          Drop images into <code className="font-mono text-xs">public/images/me/</code> — they
+          Drop images into <code className="font-mono text-xs">public/images/me/</code> and they
           appear here automatically.
         </p>
       </div>

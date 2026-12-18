@@ -136,7 +136,7 @@ export default function AboutPage() {
               eyebrow="Contact"
               title="Say hello."
               titleId="contact-heading"
-              description="Goes straight to my inbox — or use whichever channel you prefer."
+              description="Goes straight to my inbox, or use whichever channel you prefer."
               className="mb-8"
             />
             <Reveal delay={0.2}>

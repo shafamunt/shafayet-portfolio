@@ -9,7 +9,7 @@ import { getAllWriting } from "@/lib/writing";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: `Blog — ${site.name}`,
+  title: `Blog · ${site.name}`,
   description: site.blog.intro,
 };
 
