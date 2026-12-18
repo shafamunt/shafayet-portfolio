@@ -1,6 +1,5 @@
 /**
  * Edit this file to change copy, pricing, and links.
- * Keep the landing page itself sparse — sweintern.dev style.
  */
 
 export const coaching = {
@@ -10,11 +9,10 @@ export const coaching = {
   title: "Software engineering internship coaching",
   documentTitle: "sweinterns.dev — Internship coaching with Shafayet Muntasir",
   description:
-    "Software engineering internship coaching with Shafayet Muntasir. Resume reviews, mock interviews, application strategy, and project advice. Book a free 15-minute call.",
+    "1:1 software engineering internship coaching with Shafayet Muntasir. Resume, interviews, applications, and projects — from someone currently landing the roles. Book a free 15-minute call.",
 
   email: "shafam@umich.edu",
   linkedin: "https://www.linkedin.com/in/shafayetmuntasir",
-  /** Portfolio stays separate on shafam.dev */
   portfolio: "https://shafam.dev",
 
   /**
@@ -23,16 +21,18 @@ export const coaching = {
    */
   calLink: "",
 
-  /** Shown in the offer paragraph — change anytime. */
   rate: "$800/mo",
   hoursPerWeek: "3hrs/wk",
 
+  headline: "Get the internship. Not the theory.",
+  proof: ["Ford SCA incoming", "Production SE intern", "Michigan CE"],
+
   paragraphs: {
     credentials:
-      "I've landed software engineering roles through applications and interviews, including an incoming Systems and Core Architecture internship at Ford and a production SE internship shipping a school platform used by hundreds of students.",
+      "I'm incoming to Ford Systems and Core Architecture for Summer 2027, and I already shipped a production school platform used by hundreds of students as an SE intern. I got there the way most students have to: cold applications, real interviews, and work that actually ships.",
     offer:
-      "I offer 1:1 coaching on getting an internship, 3hrs/wk over video call, for $800/mo.",
+      "I coach 1:1 on landing a software engineering internship — 3hrs/wk over video, $800/mo. We move on your resume, your story, your interview loop, and the applications you should actually send.",
     scope:
-      "We can rework your resume line by line together, do mock technical and behavioral interviews, discuss overall advice, DSA tutoring, where to find internships, what tools to use, project ideas, just be someone to talk to, or whatever else you need.",
+      "Line-by-line resume rewrites. Mock technical and behavioral interviews. DSA when it matters. Where to find roles. What to build. What to ignore. Someone who's in the process with you, not lecturing from the other side of it.",
   },
 } as const;

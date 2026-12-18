@@ -73,14 +73,14 @@ function CalInline({ calLink }: { calLink: string }) {
   return <div ref={hostRef} className="booking-embed" />;
 }
 
-export function BookingCta() {
+export function BookingCta({ label = "book a free 15-minute intro call" }: { label?: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const hasCal = Boolean(coaching.calLink);
   const mailto = `mailto:${coaching.email}?subject=${encodeURIComponent(
     "Intro call — internship coaching",
   )}&body=${encodeURIComponent(
-    "Hi Shafayet,\n\nI'd like to book a free 15-minute intro call about internship coaching.\n\nThanks!",
+    "Hi Shafayet,\n\nI'd like to book a free 15-minute intro call about internship coaching.\n\nA bit about me:\n-\n\nThanks!",
   )}`;
 
   useEffect(() => {
@@ -90,7 +90,7 @@ export function BookingCta() {
   if (!hasCal) {
     return (
       <a className="booking-link" href={mailto}>
-        book a free 15-minute intro call
+        {label}
       </a>
     );
   }
@@ -103,7 +103,7 @@ export function BookingCta() {
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
-        book a free 15-minute intro call
+        {label}
       </button>
       {open && (
         <dialog
