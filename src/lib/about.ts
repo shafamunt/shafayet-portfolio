@@ -27,7 +27,7 @@ export const interests: Interest[] = [
     emoji: "🏎️",
     label: "Formula SAE",
     detail:
-      "Lap-timing DAQ and Level 2 High Voltage (600V) work on Michigan's electric race car — photosensor to CAN, weekly design reviews.",
+      "IR lap-trigger firmware and Level 2 High Voltage (600V) work on Michigan's electric race car — photosensor to CAN, design reviews.",
   },
   {
     emoji: "🔌",
@@ -42,10 +42,10 @@ export const interests: Interest[] = [
       "A school platform staff and students actually log into — production ops, not a demo weekend.",
   },
   {
-    emoji: "🛠️",
-    label: "Hardware help desk",
+    emoji: "🧪",
+    label: "HIL validation",
     detail:
-      "Shift lead at Michigan ITS — escalations, mentoring, and keeping the floor moving.",
+      "MDP with J.B. Poindexter — AI-driven hardware-in-the-loop system, Winter–Fall 2027.",
   },
 ];
 

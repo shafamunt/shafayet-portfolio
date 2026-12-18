@@ -2,34 +2,33 @@
 title: Photosensor Lap-Trigger DAQ
 summary: Breadboard lap-trigger sensing for MRacing FSAE — path from a start/finish beam break toward a timestamp the car can use.
 description: >-
-  Breadboard photosensor lap detection for Michigan Formula SAE Electric —
-  harness and review process, Level 2 High Voltage (600V) certified. Conditioning,
-  board bring-up, and bus integration were planned next; role ended Dec 2026.
+  IR lap-trigger firmware for Michigan Formula SAE Electric — photosensor beam
+  break to CAN timestamps, Level 2 High Voltage (600V) certified, Altium and
+  design-review work on embedded control and telemetry.
 year: [2025, 2026]
-role: MRacing — instrumentation
-status: archived
+role: MRacing — vehicle software & powertrain
+status: in-progress
 featured: true
 order: 20
 size: md
 tech:
   - C++
-  - Embedded Systems
-  - Sensors
   - Altium
+  - CAN
+  - Sensors
   - PCB Design
-  - CAN Bus
-metricsLabel: Outcomes
+metricsLabel: Current status
 metrics:
-  - label: Prototype stage
-    value: Breadboard
-  - label: Sensing path
-    value: Bench only
-  - label: Bus integration
-    value: Not shipped
+  - label: Prototype
+    value: IR lap trigger
+  - label: HV cert
+    value: Level 2 (600V)
+  - label: Bus
+    value: CAN
 highlights:
-  - Breadboard photosensor setup aimed at detecting a vehicle pass at the line
-  - Level 2 High Voltage (600V) certification for safe work on the EV
-  - Weekly CAN / embedded design reviews (contributor, not sole owner)
+  - Firmware for an IR lap trigger — photosensor beam break to CAN timestamps
+  - Level 2 High Voltage Safety certification for 600V EV powertrain work
+  - Altium PCB training and embedded control / telemetry design reviews
 links:
   - label: MRacing team site
     href: https://www.mracing.engin.umich.edu/
@@ -48,24 +47,23 @@ draft: false
 ## Problem and status
 
 Lap times help only if the car can capture a pass at the start/finish line and
-fold that event into telemetry. I worked the sensing end on
-[MRacing FSAE](https://www.mracing.engin.umich.edu/).
+fold that event into telemetry. On [MRacing FSAE](https://www.mracing.engin.umich.edu/)
+I wrote firmware for an IR lap trigger that edge-detects photosensor voltage
+drops on beam break and timestamps vehicle passes over CAN.
 
-**Done:** breadboard photosensor experimentation and design-review participation.
-**Not shipped:** signal conditioning, a board that latches time, and publish onto
-the vehicle bus. The full system was not completed before the role ended.
+**Also:** Level 2 High Voltage Safety certification for 600V powertrain work,
+Altium PCB layout training, and technical design reviews on embedded control
+and vehicle telemetry.
 
 ## Role
 
-Aug 2025 – Dec 2026 · vehicle software / instrumentation support · Level 2 HV
-(600V) credential for EV work. Harness strategy and bus conventions were shared
-team ownership.
+Aug 2025 – present · vehicle software & powertrain · Level 2 HV (600V). Shared
+team ownership of harness strategy and bus conventions.
 
-## Target signal path
+## Signal path
 
 ```
-photosensor  →  conditioning  →  MCU edge/timestamp  →  vehicle bus
-   [bench]         [planned]         [planned]           [planned]
+photosensor  →  edge detect / timestamp  →  CAN bus
 ```
 
 ## Limitations

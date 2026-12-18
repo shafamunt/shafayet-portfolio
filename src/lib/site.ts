@@ -46,7 +46,7 @@ export const site = {
     "Incoming Ford",
     "MDP HIL",
     "SE Intern",
-    "ITS Shift Lead",
+    "MESH",
   ],
 
   /**
@@ -88,7 +88,7 @@ export const site = {
   // ── About page bio (personal — role chronology lives on /experience) ───
   bio: [
     "I'm a Computer Engineering student at the University of Michigan. I like the path from a breadboard or schema to something that has to work on Monday — lap-trigger sensing on MRacing FSAE, a school platform in production, and board practice at MESH.",
-    "Away from course projects: Formula SAE design reviews, ITS shift lead work, and figuring out what belongs on a board versus in software. Roles and dates are on Experience; this page is the rest of it.",
+    "Away from course projects: Formula SAE design reviews, MDP HIL with J.B. Poindexter, and figuring out what belongs on a board versus in software. Roles and dates are on Experience; this page is the rest of it.",
     "Ann Arbor, MI — shafam@umich.edu.",
   ],
   // ── URLs ────────────────────────────────────────────────────────────────
