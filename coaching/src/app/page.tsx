@@ -23,7 +23,7 @@ export default function HomePage() {
             rel="noopener noreferrer"
             aria-label={`${coaching.name} on LinkedIn (opens in a new tab)`}
           >
-            <span>- {coaching.shortName}</span>
+            <span>— {coaching.shortName}</span>
             <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
               <path
                 fill="currentColor"
