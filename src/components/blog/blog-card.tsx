@@ -69,7 +69,7 @@ export function BlogCard({
         )}
       </div>
 
-      <Link href={href} className="absolute inset-0 z-10" aria-label={`${post.title} — read`}>
+      <Link href={href} className="absolute inset-0 z-10" aria-label={`${post.title}: read`}>
         <span className="sr-only">{post.title}</span>
       </Link>
     </article>

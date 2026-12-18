@@ -12,7 +12,7 @@ export const contactSchema = z.object({
   message: z
     .string()
     .trim()
-    .min(20, "A little more detail helps — 20 characters minimum")
+    .min(20, "A little more detail helps. 20 characters minimum.")
     .max(4000, "Keep it under 4000 characters"),
   /**
    * Honeypot. Hidden from humans via CSS and `tabindex=-1`; bots fill every

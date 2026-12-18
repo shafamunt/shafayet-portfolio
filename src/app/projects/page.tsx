@@ -7,7 +7,7 @@ import { getAllProjects, getAllTech } from "@/lib/content";
 
 export const metadata: Metadata = {
   description:
-    "Selected projects — what the problem was, how it was built, and what shipped.",
+    "Selected projects: what the problem was, how it was built, and what shipped.",
 };
 
 export default function ProjectsPage() {

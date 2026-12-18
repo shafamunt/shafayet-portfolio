@@ -97,6 +97,19 @@ export const experience: Experience[] = [
     tech: ["Systems Architecture", "Automotive"],
   },
   {
+    company: "Multidisciplinary Design Program (MDP)",
+    role: "AI Hardware-in-the-Loop · J.B. Poindexter",
+    start: "Jan 2027",
+    end: "Dec 2027",
+    location: "Ann Arbor, MI",
+    url: "https://mdp.engin.umich.edu/",
+    points: [
+      "Selected for the MDP team building an AI-driven Hardware-in-the-Loop validation platform sponsored by J.B. Poindexter.",
+      "Contributing to platform architecture, tooling, and validation workflows from Winter through Fall 2027.",
+    ],
+    tech: ["AI", "Hardware-in-the-Loop", "Validation", "Embedded Systems"],
+  },
+  {
     company: "Darul Uloom Michigan",
     role: "Software Engineering Intern",
     start: "May 2026",

@@ -40,7 +40,7 @@ export function ExperienceTimeline({
           >
             {/* Date rail — above the marker on mobile, beside it on desktop. */}
             <p className="mb-2 font-mono text-xs uppercase tracking-widest text-subtle md:absolute md:left-0 md:top-0.5 md:mb-0 md:w-44 md:pr-8 md:text-right">
-              {job.start} — {job.end}
+              {job.start} to {job.end}
             </p>
 
             {/* Marker */}
@@ -67,7 +67,7 @@ export function ExperienceTimeline({
               {/* Dates also live inside the card so a long role title cannot
                   make the rail dates easy to miss on the homepage compact view. */}
               <p className="mb-2 font-mono text-[0.6875rem] uppercase tracking-widest text-subtle">
-                {job.start} — {job.end}
+                {job.start} to {job.end}
               </p>
 
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">

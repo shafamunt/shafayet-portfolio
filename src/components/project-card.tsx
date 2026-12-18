@@ -120,7 +120,7 @@ export function ProjectCard({
 
       {/* Whole-card link. `absolute inset-0` keeps the accessible name from the
           heading while making the entire surface a hit target. */}
-      <Link href={href} className="absolute inset-0 z-10" aria-label={`${project.title} — case study`}>
+      <Link href={href} className="absolute inset-0 z-10" aria-label={`${project.title}: case study`}>
         <span className="sr-only">{project.title}</span>
       </Link>
     </article>

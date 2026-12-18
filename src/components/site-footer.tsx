@@ -11,7 +11,7 @@ export function SiteFooter() {
           <div className="max-w-md">
             <p className="eyebrow mb-4">Contact</p>
             <p className="font-display text-display-sm font-semibold text-foreground">
-              Summer 2028 — embedded roles.
+              Summer 2028. Embedded roles.
             </p>
             <Link
               href="/contact"

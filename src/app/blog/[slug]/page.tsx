@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) return {};
 
   return {
-    title: { absolute: `${post.title} — ${site.name}` },
+    title: { absolute: `${post.title} · ${site.name}` },
     description: post.summary,
     openGraph: {
       title: post.title,

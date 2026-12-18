@@ -93,7 +93,7 @@ export function ContactForm() {
       setMailtoFallback(data.mailto ?? buildMailto(values));
       setStatus("error");
     } catch {
-      setServerError("Network error — check your connection and try again.");
+      setServerError("Network error. Check your connection and try again.");
       setMailtoFallback(buildMailto(getValues()));
       setStatus("error");
     }

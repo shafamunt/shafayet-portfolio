@@ -6,7 +6,7 @@ import { FolderOpen } from "lucide-react";
  */
 export function EmptyState({
   title = "No projects published yet",
-  hint = "Add an .mdx file to content/projects/ — copy _TEMPLATE.mdx to get the frontmatter right.",
+  hint = "Selected work will show up here when it is ready.",
 }: {
   title?: string;
   hint?: string;
