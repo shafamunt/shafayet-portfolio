@@ -39,10 +39,11 @@ export type SkillGroup = {
 };
 
 /**
- * Single graduation string for the site struct, education block, and JSON-LD.
+ * Single graduation month/year for the site struct, education block, and JSON-LD.
  * Change this once — nowhere else may hardcode a graduation month/year.
  */
-export const expectedGraduation = "Expected May 2028";
+export const graduationMonthYear = "May 2029";
+export const expectedGraduation = `Expected ${graduationMonthYear}`;
 
 const MONTHS = [
   "jan",
@@ -66,6 +67,7 @@ const MONTHS = [
 function toSortKey(value: string): number {
   const text = value.trim().toLowerCase();
   if (text === "present" || text === "current") return Number.MAX_SAFE_INTEGER;
+  if (text === "incoming") return Number.MAX_SAFE_INTEGER - 1;
 
   const year = Number(/\d{4}/.exec(text)?.[0] ?? 0);
   const month = MONTHS.findIndex((m) => text.startsWith(m));
@@ -83,6 +85,27 @@ export function getExperience(): Experience[] {
 }
 
 export const experience: Experience[] = [
+  {
+    company: "Ford Motor Company",
+    role: "Systems and Core Architecture Intern",
+    start: "May 2027",
+    end: "Incoming",
+    points: [
+      "Incoming internship on Systems and Core Architecture.",
+    ],
+    tech: ["Systems Architecture", "Automotive"],
+  },
+  {
+    company: "Michigan MDP · J.B. Poindexter",
+    role: "AI Hardware-in-the-Loop Validation Platform",
+    start: "Jan 2027",
+    end: "Dec 2027",
+    location: "Ann Arbor, MI",
+    points: [
+      "Multidisciplinary Design Program project: AI hardware-in-the-loop validation platform with sponsor J.B. Poindexter.",
+    ],
+    tech: ["AI", "Hardware-in-the-Loop", "Validation", "Embedded Systems"],
+  },
   {
     company: "Darul Uloom Michigan",
     role: "Software Engineering Intern",

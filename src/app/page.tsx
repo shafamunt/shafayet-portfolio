@@ -36,7 +36,7 @@ export default function HomePage() {
           eyebrow="Projects"
           title="Selected builds."
           titleId="work-heading"
-          description="Production school platform, FPGA calculator, and MRacing lap-trigger work in progress — completed vs in-progress labeled on each card."
+          description="MDP HIL validation platform, production school platform, and MRacing lap-trigger work — completed vs in-progress labeled on each card."
           action={{ label: "All projects", href: "/projects" }}
         />
 
@@ -100,7 +100,7 @@ export default function HomePage() {
           eyebrow="Experience"
           title="Roles & teams."
           titleId="experience-heading"
-          description="Darul Uloom internship, Michigan ITS shift lead, MRacing FSAE, and MESH lab training."
+          description="Incoming Ford SCA internship, MDP HIL platform, Darul Uloom, Michigan ITS, MRacing FSAE, and MESH."
           action={{ label: "Full experience", href: "/experience" }}
         />
         <ExperienceTimeline experience={getExperience()} compact />
@@ -133,7 +133,7 @@ export default function HomePage() {
             />
             <p className="eyebrow relative mb-5">Contact</p>
             <h2 className="relative mx-auto max-w-3xl font-display text-display-md font-semibold text-foreground">
-              Summer 2027 — let&apos;s talk.
+              Summer 2028 — let&apos;s talk.
             </h2>
             <p className="relative mx-auto mt-5 max-w-lg text-lead text-muted">
               {site.openTo} Email{" "}

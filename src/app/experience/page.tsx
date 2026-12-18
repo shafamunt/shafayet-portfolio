@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   description:
-    "Embedded systems and hardware roles at Darul Uloom Michigan, MRacing FSAE (Level 2 High Voltage (600V)), Michigan ITS, and MESH — plus education at U-M.",
+    "Incoming Ford Systems and Core Architecture internship, MDP HIL with J.B. Poindexter, Darul Uloom Michigan, MRacing FSAE, Michigan ITS, and MESH — plus education at U-M.",
 };
 
 export default function ExperiencePage() {

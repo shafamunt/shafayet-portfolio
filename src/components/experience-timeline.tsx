@@ -29,6 +29,7 @@ export function ExperienceTimeline({
 
       {experience.map((job, i) => {
         const current = job.end.toLowerCase() === "present";
+        const incoming = job.end.toLowerCase() === "incoming";
 
         return (
           <StaggerItem
@@ -47,12 +48,12 @@ export function ExperienceTimeline({
               aria-hidden
               className={cn(
                 "absolute left-0 top-1.5 grid size-[15px] place-items-center rounded-full border-2 md:left-[11rem]",
-                current
+                current || incoming
                   ? "border-accent bg-background"
                   : "border-border-strong bg-background",
               )}
             >
-              {current && (
+              {(current || incoming) && (
                 <span className="size-[5px] animate-pulse rounded-full bg-accent" />
               )}
             </span>
@@ -74,6 +75,7 @@ export function ExperienceTimeline({
                   {job.role}
                 </h3>
                 {current && <Badge variant="accent">Current</Badge>}
+                {incoming && <Badge variant="accent">Incoming</Badge>}
               </div>
 
               <p className="mt-1.5 text-[0.9375rem] text-muted">
