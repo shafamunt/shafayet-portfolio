@@ -58,18 +58,6 @@ export const site = {
     "Summer 2028 · embedded, firmware, and automotive internships · nationwide. I read everything.",
 
   /**
-   * Homepage embed (not a background) — the scroll-down track film from the
-   * MRacing team site. Swap files under `public/videos/` to update.
-   */
-  showcaseVideo: {
-    src: "/videos/mracing-hero.mp4",
-    poster: "/videos/mracing-hero-poster.jpg",
-    caption: "MRacing FSAE team film (public team site).",
-    credit: "mracing.engin.umich.edu",
-    creditHref: "https://www.mracing.engin.umich.edu/",
-  },
-
-  /**
    * Cycled under the hero name. Lead with the silicon line; keep the set short
    * so the first viewport stays scannable.
    */

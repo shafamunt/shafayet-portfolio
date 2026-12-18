@@ -11,7 +11,6 @@ import { Reveal } from "@/components/motion/reveal";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
 import { buttonVariants } from "@/components/ui/button";
-import { VideoEmbed } from "@/components/video-embed";
 import { getAllProjects, getAllTech, getFeaturedProjects } from "@/lib/content";
 import { getHomeMoments } from "@/lib/photos";
 import { getExperience } from "@/lib/resume";
@@ -76,24 +75,6 @@ export default function HomePage() {
           </BentoGrid>
         </section>
       )}
-
-      <section className="container-page py-10 md:py-14" aria-labelledby="track-film-heading">
-        <SectionHeading
-          eyebrow="Team context"
-          title="MRacing on track."
-          titleId="track-film-heading"
-          description="Public team film for competition context — not a demo of my lap-trigger prototype."
-        />
-        <Reveal>
-          <VideoEmbed
-            src={site.showcaseVideo.src}
-            poster={site.showcaseVideo.poster}
-            caption={site.showcaseVideo.caption}
-            credit={site.showcaseVideo.credit}
-            creditHref={site.showcaseVideo.creditHref}
-          />
-        </Reveal>
-      </section>
 
       <section className="container-page py-12 md:py-16" aria-labelledby="experience-heading">
         <SectionHeading
