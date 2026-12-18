@@ -3,13 +3,15 @@
  */
 
 export const coaching = {
-  domainLabel: "sweinterns.dev",
+  /** Product / domain mark shown in the hero. */
+  brand: "Cold Apply",
+  domainLabel: "coldapply.dev",
   name: "Shafayet Muntasir",
   shortName: "Shafayet",
   title: "Software engineering internship coaching",
-  documentTitle: "sweinterns.dev — Internship coaching with Shafayet Muntasir",
+  documentTitle: "Cold Apply — Internship coaching with Shafayet Muntasir",
   description:
-    "1:1 software engineering internship coaching with Shafayet Muntasir. Resume, interviews, applications, and projects — from someone currently landing the roles. Book a free 15-minute call.",
+    "1:1 software engineering internship coaching with Shafayet Muntasir. Resume, interviews, applications, and projects from someone currently landing the roles. Book a free intro call.",
 
   email: "shafam@umich.edu",
   linkedin: "https://www.linkedin.com/in/shafayetmuntasir",
@@ -22,17 +24,21 @@ export const coaching = {
   calLink: "",
 
   rate: "$800/mo",
-  hoursPerWeek: "3hrs/wk",
+  hoursPerWeek: "3 hrs / week",
 
-  headline: "Get the internship. Not the theory.",
+  headline: "Land the internship.",
+  subhead:
+    "1:1 coaching from someone still in the loop — Ford-bound, shipping production software, and applying the same way you will.",
+
   proof: ["Ford SCA incoming", "Production SE intern", "Michigan CE"],
 
-  paragraphs: {
-    credentials:
-      "I'm incoming to Ford Systems and Core Architecture for Summer 2027, and I already shipped a production school platform used by hundreds of students as an SE intern. I got there the way most students have to: cold applications, real interviews, and work that actually ships.",
-    offer:
-      "I coach 1:1 on landing a software engineering internship — 3hrs/wk over video, $800/mo. We move on your resume, your story, your interview loop, and the applications you should actually send.",
-    scope:
-      "Line-by-line resume rewrites. Mock technical and behavioral interviews. DSA when it matters. Where to find roles. What to build. What to ignore. Someone who's in the process with you, not lecturing from the other side of it.",
-  },
+  offer:
+    "Three focused hours a week on video. Resume, story, interview loop, and the applications worth sending — $800/mo.",
+
+  focus: [
+    "Resume rewritten line by line until it reads like shipped work",
+    "Mock technical and behavioral interviews with real feedback",
+    "Where to apply, what to build, and what to skip",
+    "DSA when it actually shows up in your loop",
+  ],
 } as const;

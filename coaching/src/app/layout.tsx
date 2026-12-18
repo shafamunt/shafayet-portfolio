@@ -1,22 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Sora } from "next/font/google";
+import { Outfit, Syne } from "next/font/google";
 
 import { coaching } from "@/lib/content";
 
 import "./globals.css";
 
-const instrument = Instrument_Serif({
+const syne = Syne({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
+  weight: ["600", "700", "800"],
+  variable: "--font-syne",
   display: "swap",
 });
 
-const sora = Sora({
+const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-sora",
+  weight: ["400", "500", "600"],
+  variable: "--font-outfit",
   display: "swap",
 });
 
@@ -29,7 +28,7 @@ export const metadata: Metadata = {
     title: coaching.documentTitle,
     description: coaching.description,
     type: "website",
-    siteName: coaching.domainLabel,
+    siteName: coaching.brand,
   },
   twitter: {
     card: "summary_large_image",
@@ -42,12 +41,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050308",
+  themeColor: "#050c17",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${instrument.variable} ${sora.variable}`}>
+    <html lang="en" className={`${syne.variable} ${outfit.variable}`}>
       <body suppressHydrationWarning>{children}</body>
     </html>
   );

@@ -1,18 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #050308;
-  --bg-deep: #000;
-  --text: #f4f0ea;
-  --text-soft: #c8c2b8;
-  --muted: #8a847a;
-  --social: #8a847a;
-  --social-hover: #0a66c2;
-  --accent: #ff8f6b;
-  --accent-soft: #ffc4a8;
-  --line: rgba(244, 240, 234, 0.14);
-  --font-display: var(--font-instrument), "Times New Roman", serif;
-  --font-body: var(--font-sora), Arial, Helvetica, sans-serif;
+  --bg: #050c17;
+  --bg-deep: #03070f;
+  --surface: rgba(10, 22, 40, 0.55);
+  --text: #e8f1fa;
+  --muted: #8aa3bb;
+  --soft: #b7cce0;
+  --accent: #e07a45;
+  --accent-2: #22d3ee;
+  --line: rgba(56, 189, 248, 0.18);
+  --font-display: var(--font-syne), "Arial Black", sans-serif;
+  --font-body: var(--font-outfit), Arial, Helvetica, sans-serif;
   color-scheme: dark;
   color: var(--text);
   background: var(--bg-deep);
@@ -37,245 +36,241 @@ a {
   color: inherit;
 }
 
-a:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 6px;
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 4px;
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.coaching-page {
-  isolation: isolate;
+.page {
   position: relative;
+  isolation: isolate;
   min-height: 100svh;
-  overflow: clip;
+  overflow-x: clip;
 }
 
-.coaching-atmosphere {
-  pointer-events: none;
+.signal-field {
   position: fixed;
   inset: 0;
   z-index: -2;
-  background:
-    radial-gradient(ellipse 70% 55% at 12% 18%, rgba(255, 143, 107, 0.08), transparent 60%),
-    radial-gradient(ellipse 50% 40% at 80% 90%, rgba(89, 65, 252, 0.12), transparent 55%),
-    linear-gradient(180deg, #07040a 0%, #000 45%, #050308 100%);
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
-.coaching-atmosphere::after {
-  content: "";
-  position: absolute;
+.page-veil {
+  position: fixed;
   inset: 0;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  mix-blend-mode: overlay;
-}
-
-.coaching-glow {
   z-index: -1;
   pointer-events: none;
-  filter: blur(1px) drop-shadow(0 0 40px #ff6b3a44) drop-shadow(0 0 72px #a339fa55);
-  width: min(74vw, 1120px);
-  height: min(100vh, 88vw);
-  position: fixed;
-  inset: 0 0 auto auto;
-  -webkit-mask-image:
-    linear-gradient(90deg, #0000, #0005 48%, #0007 66%, #000 92%),
-    linear-gradient(#000 38%, #0000 100%);
-  mask-image:
-    linear-gradient(90deg, #0000, #0005 48%, #0007 66%, #000 92%),
-    linear-gradient(#000 38%, #0000 100%);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+  background:
+    linear-gradient(90deg, rgba(3, 7, 15, 0.92) 0%, rgba(3, 7, 15, 0.72) 42%, rgba(3, 7, 15, 0.35) 100%),
+    linear-gradient(180deg, rgba(5, 12, 23, 0.2), rgba(5, 12, 23, 0.85));
 }
 
-@media (width <= 1100px) {
-  .coaching-glow {
-    opacity: 0.55;
-    width: 100vw;
-  }
+.hero {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  padding: clamp(72px, 14vh, 140px) 24px 56px;
 }
 
-.coaching-shell {
+.brand {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: min(100%, 760px);
-  min-height: 100svh;
-  margin-inline: auto;
-  padding: clamp(40px, 7vh, 64px) 24px clamp(32px, 5vh, 48px);
-}
-
-.coaching-brand {
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 16px;
   margin: 0 0 28px;
+}
+
+.brand-mark {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4.6vw, 2.85rem);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1;
+  font-size: clamp(1.15rem, 2.4vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.brand-domain {
+  color: var(--muted);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.headline {
+  margin: 0 0 20px;
+  max-width: 11ch;
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 9vw, 5.6rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.subhead {
+  margin: 0 0 36px;
+  max-width: 36rem;
+  color: var(--soft);
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.15rem;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.22s ease,
+    background 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, #e07a45, #c45c26);
+  color: #140a05;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #f08a55, #d46a32);
+}
+
+.btn-ghost {
+  border: 1px solid var(--line);
+  background: rgba(10, 22, 40, 0.45);
   color: var(--text);
 }
 
-.coaching-headline {
-  margin: 0 0 22px;
-  max-width: 14ch;
-  font-family: var(--font-display);
-  font-size: clamp(2.35rem, 6vw, 3.6rem);
-  font-weight: 400;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
-  color: var(--text);
+.btn-ghost:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(14, 30, 48, 0.7);
 }
 
-.coaching-proof {
+.proof {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 18px;
   list-style: none;
-  margin: 0 0 36px;
+  margin: 0;
   padding: 0;
 }
 
-.coaching-proof li {
+.proof li {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
   color: var(--muted);
-  font-size: 13px;
-  letter-spacing: 0.04em;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-.coaching-proof li:not(:last-child)::after {
+.proof li:not(:last-child)::after {
   content: "·";
   color: var(--line);
-  font-size: 1.1em;
   letter-spacing: 0;
 }
 
-.coaching-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 1.55rem;
-  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
-  line-height: 1.7;
-  color: var(--text-soft);
+.detail {
+  width: min(100%, 920px);
+  margin: 0 auto 88px;
+  padding: 8px 24px 0;
 }
 
-.coaching-copy p {
-  margin: 0;
-}
-
-.coaching-copy a {
-  text-underline-offset: 5px;
-  overflow-wrap: anywhere;
-}
-
-.coaching-signature {
-  color: var(--social);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 8px !important;
-}
-
-.linkedin-link {
-  height: 48px;
-  color: var(--social);
-  flex-shrink: 0;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  text-decoration: none;
-  transition: color 0.28s ease, transform 0.28s ease;
-}
-
-.linkedin-link span {
+.detail-title {
+  margin: 0 0 14px;
   font-family: var(--font-display);
-  font-size: 1.55rem;
-  font-style: italic;
-  letter-spacing: -0.02em;
-  color: #b7b1a7;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-2);
 }
 
-.linkedin-link svg {
-  color: inherit;
-  transition: color 0.28s ease, transform 0.28s ease;
+.detail-offer {
+  margin: 0 0 28px;
+  max-width: 38rem;
+  color: var(--soft);
+  font-size: 1.15rem;
+  line-height: 1.6;
 }
 
-.linkedin-link:hover,
-.linkedin-link:focus-visible {
-  color: var(--social-hover);
-  transform: translateX(2px);
-}
-
-.linkedin-link:hover svg,
-.linkedin-link:focus-visible svg {
-  transform: translateY(-1px);
-}
-
-.booking-link {
-  color: var(--text);
-  font: inherit;
-  text-underline-offset: 5px;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-decoration-color: color-mix(in srgb, var(--accent) 75%, white);
-  cursor: pointer;
-  background: none;
-  border: 0;
+.focus-list {
+  list-style: none;
+  margin: 0 0 36px;
   padding: 0;
-  transition: color 0.24s ease, text-decoration-color 0.24s ease;
+  display: grid;
+  gap: 14px;
+  max-width: 40rem;
 }
 
-.booking-link:hover,
-.booking-link:focus-visible {
-  color: var(--accent-soft);
-  text-decoration-color: var(--accent-soft);
+.focus-list li {
+  position: relative;
+  padding-left: 1.15rem;
+  color: var(--soft);
+  line-height: 1.5;
 }
 
-.booking-link:focus-visible,
-.booking-close:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 4px;
+.focus-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(224, 122, 69, 0.55);
 }
 
-.coaching-aside {
-  margin: 40px 0 0;
+.detail-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.signature {
   color: var(--muted);
-  font-size: 0.92rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  transition: color 0.22s ease;
 }
 
-.coaching-aside a {
-  text-underline-offset: 4px;
-  transition: color 0.24s ease;
-}
-
-.coaching-aside a:hover,
-.coaching-aside a:focus-visible {
-  color: var(--text);
+.signature:hover {
+  color: #0a66c2;
 }
 
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
-  filter: blur(6px);
+  transform: translateY(16px);
+  filter: blur(8px);
   transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-shown {
@@ -285,13 +280,13 @@ a:focus-visible {
 }
 
 .booking-dialog {
-  background: #0a090c;
+  background: #07101c;
   width: min(1040px, 100% - 32px);
   max-width: none;
   max-height: calc(100svh - 32px);
   color: var(--text);
   overscroll-behavior: contain;
-  border: 1px solid #2a2730;
+  border: 1px solid #1c3148;
   border-radius: 16px;
   margin: auto;
   padding: 24px;
@@ -300,7 +295,7 @@ a:focus-visible {
 .booking-dialog::backdrop {
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  background: #000c;
+  background: #02060ccc;
 }
 
 body:has(.booking-dialog[open]) {
@@ -317,9 +312,8 @@ body:has(.booking-dialog[open]) {
 .booking-header h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 400;
-  line-height: 1.3;
+  font-size: 1.35rem;
+  font-weight: 700;
 }
 
 .booking-close {
@@ -328,13 +322,13 @@ body:has(.booking-dialog[open]) {
   color: var(--text);
   font: inherit;
   cursor: pointer;
-  border: 1px solid #44404a;
+  border: 1px solid #2a455f;
   border-radius: 8px;
   padding: 8px 12px;
 }
 
 .booking-fallback {
-  color: #aaa;
+  color: var(--muted);
   margin: 8px 0 20px;
   font-size: 14px;
   line-height: 1.5;
@@ -344,51 +338,28 @@ body:has(.booking-dialog[open]) {
   min-height: 420px;
 }
 
-@media (width <= 600px) {
-  .coaching-glow {
-    width: 135vw;
-    height: 100lvh;
-    right: -12vw;
-    -webkit-mask-image:
-      linear-gradient(90deg, #0000, #0005 52%, #0006 66%, #000 90%),
-      linear-gradient(#000 70%, #0000 100%);
-    mask-image:
-      linear-gradient(90deg, #0000, #0005 52%, #0006 66%, #000 90%),
-      linear-gradient(#000 70%, #0000 100%);
-  }
-
-  .coaching-shell {
-    padding: 40px 20px 36px;
-  }
-
-  .coaching-headline {
+@media (width <= 700px) {
+  .headline {
     max-width: none;
   }
 
-  .coaching-copy {
-    font-size: 1.05rem;
-  }
-
-  .booking-dialog {
-    width: calc(100% - 16px);
-    max-height: calc(100svh - 16px);
-    padding: 16px;
+  .hero {
+    padding-top: 56px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,
+  .reveal-shown,
+  .btn,
+  .signature {
+    transition: none;
+  }
+
+  .reveal,
   .reveal-shown {
     opacity: 1;
     transform: none;
     filter: none;
-    transition: none;
-  }
-
-  .linkedin-link,
-  .linkedin-link svg,
-  .booking-link,
-  .coaching-aside a {
-    transition: none;
   }
 }

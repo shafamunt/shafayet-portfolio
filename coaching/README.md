@@ -1,13 +1,13 @@
-# Internship coaching site
+# Cold Apply
 
-Separate site from the portfolio ([shafam.dev](https://shafam.dev)). Visual language matched to [sweintern.dev](https://sweintern.dev/).
+Separate internship coaching site from the portfolio ([shafam.dev](https://shafam.dev)).
 
-Intended production domain: **sweinterns.dev** (or another `.dev` you choose).
+Intended production domain: **coldapply.dev** (or another `.dev` you choose).
 
 ```bash
 cd coaching
 npm install
-npm run dev -- --port 3001
+npm run dev
 ```
 
 ## Edit content
@@ -16,7 +16,7 @@ npm run dev -- --port 3001
 | --- | --- |
 | Copy, rate, Cal.com link, socials | [`src/lib/content.ts`](src/lib/content.ts) |
 
-Set `calLink` (e.g. `"your-user/15min"`) to enable the Cal.com booking dialog. Until then, the CTA opens a mailto to `shafam@umich.edu`.
+Set `calLink` (e.g. `"your-user/15min"`) to enable the Cal.com booking dialog. Until then, CTAs open a mailto to `shafam@umich.edu`.
 
 ## Deploy
 

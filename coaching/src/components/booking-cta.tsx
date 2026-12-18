@@ -73,12 +73,18 @@ function CalInline({ calLink }: { calLink: string }) {
   return <div ref={hostRef} className="booking-embed" />;
 }
 
-export function BookingCta({ label = "book a free 15-minute intro call" }: { label?: string }) {
+export function BookingCta({
+  label = "Book a free intro call",
+  variant = "primary",
+}: {
+  label?: string;
+  variant?: "primary" | "ghost";
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const hasCal = Boolean(coaching.calLink);
   const mailto = `mailto:${coaching.email}?subject=${encodeURIComponent(
-    "Intro call — internship coaching",
+    "Intro call — Cold Apply coaching",
   )}&body=${encodeURIComponent(
     "Hi Shafayet,\n\nI'd like to book a free 15-minute intro call about internship coaching.\n\nA bit about me:\n-\n\nThanks!",
   )}`;
@@ -87,9 +93,11 @@ export function BookingCta({ label = "book a free 15-minute intro call" }: { lab
     if (open) dialogRef.current?.showModal();
   }, [open]);
 
+  const className = variant === "primary" ? "btn btn-primary" : "btn btn-ghost";
+
   if (!hasCal) {
     return (
-      <a className="booking-link" href={mailto}>
+      <a className={className} href={mailto}>
         {label}
       </a>
     );
@@ -97,12 +105,7 @@ export function BookingCta({ label = "book a free 15-minute intro call" }: { lab
 
   return (
     <>
-      <button
-        type="button"
-        className="booking-link"
-        aria-haspopup="dialog"
-        onClick={() => setOpen(true)}
-      >
+      <button type="button" className={className} aria-haspopup="dialog" onClick={() => setOpen(true)}>
         {label}
       </button>
       {open && (
@@ -120,11 +123,7 @@ export function BookingCta({ label = "book a free 15-minute intro call" }: { lab
           </div>
           <p className="booking-fallback">
             Having trouble?{" "}
-            <a
-              href={`https://cal.com/${coaching.calLink}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href={`https://cal.com/${coaching.calLink}`} target="_blank" rel="noopener noreferrer">
               Open on Cal.com (new tab)
             </a>
           </p>

@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 import { coaching } from "@/lib/content";
 
 export const dynamic = "force-static";
-export const alt = `${coaching.domainLabel} — ${coaching.title}`;
+export const alt = `${coaching.brand} — ${coaching.title}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -17,43 +17,52 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#050308",
+          background: "#050c17",
           padding: 72,
-          fontFamily: "Georgia, serif",
+          fontFamily: "sans-serif",
         }}
       >
         <div
           style={{
             position: "absolute",
-            right: -80,
-            top: -40,
-            width: 640,
-            height: 780,
+            right: -20,
+            top: 40,
+            width: 700,
+            height: 520,
             background:
-              "radial-gradient(circle at 35% 40%, #ff8f6b88 0%, #ff69d655 32%, #5941fc44 58%, transparent 74%)",
+              "radial-gradient(circle at 40% 40%, rgba(224,122,69,0.35) 0%, rgba(34,211,238,0.18) 45%, transparent 70%)",
           }}
         />
 
-        <div style={{ display: "flex", fontSize: 28, color: "#f4f0ea", fontStyle: "italic" }}>
-          {coaching.domainLabel}
+        <div
+          style={{
+            display: "flex",
+            fontSize: 22,
+            letterSpacing: 4,
+            textTransform: "uppercase",
+            color: "#e07a45",
+            fontWeight: 700,
+          }}
+        >
+          {coaching.brand}
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 820 }}>
           <div
             style={{
-              fontSize: 64,
-              color: "#f4f0ea",
-              lineHeight: 1.05,
-              letterSpacing: -1.5,
-              fontStyle: "italic",
+              fontSize: 72,
+              color: "#e8f1fa",
+              lineHeight: 0.98,
+              letterSpacing: -2,
+              fontWeight: 800,
             }}
           >
             {coaching.headline}
           </div>
-          <div style={{ fontSize: 26, color: "#c8c2b8" }}>{coaching.name}</div>
+          <div style={{ fontSize: 26, color: "#b7cce0" }}>{coaching.name}</div>
         </div>
 
-        <div style={{ display: "flex", fontSize: 22, color: "#8a847a", letterSpacing: 1 }}>
+        <div style={{ display: "flex", fontSize: 20, color: "#8aa3bb", letterSpacing: 1 }}>
           {coaching.proof.join("  ·  ")}
         </div>
       </div>

@@ -4,7 +4,7 @@ Portfolio for **Shafayet Muntasir**. Next.js App Router, TypeScript, Tailwind v4
 
 Warm oxide / copper visual system — Syne + Outfit, instrument-line background, dark-first.
 
-A **separate** internship coaching site (sweintern.dev style) lives in [`coaching/`](coaching/) and should deploy as its own Vercel project + domain. See [`coaching/README.md`](coaching/README.md).
+A **separate** internship coaching product (**Cold Apply**) lives in [`coaching/`](coaching/) and should deploy as its own Vercel project + domain. See [`coaching/README.md`](coaching/README.md).
 
 ```bash
 npm install
