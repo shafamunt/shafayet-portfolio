@@ -20,46 +20,46 @@ export function SignalField() {
       const { width: w, height: h } = canvas;
       ctx.clearRect(0, 0, w, h);
 
-      const g = ctx.createRadialGradient(w * 0.72, h * 0.35, 0, w * 0.72, h * 0.35, w * 0.7);
-      g.addColorStop(0, "rgba(196, 92, 38, 0.22)");
-      g.addColorStop(0.45, "rgba(14, 116, 144, 0.12)");
+      const g = ctx.createRadialGradient(w * 0.78, h * 0.4, 0, w * 0.78, h * 0.4, w * 0.75);
+      g.addColorStop(0, "rgba(224, 122, 69, 0.38)");
+      g.addColorStop(0.4, "rgba(14, 116, 144, 0.22)");
       g.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, w, h);
 
-      const lines = 7;
+      const lines = 9;
       for (let i = 0; i < lines; i++) {
-        const baseY = h * (0.18 + i * 0.11);
-        const amp = h * (0.018 + (i % 3) * 0.01);
-        const speed = 0.55 + i * 0.08;
+        const baseY = h * (0.14 + i * 0.095);
+        const amp = h * (0.028 + (i % 3) * 0.014);
+        const speed = 0.7 + i * 0.09;
         const phase = t * speed + i * 1.1;
 
         ctx.beginPath();
-        for (let x = 0; x <= w; x += 4) {
+        for (let x = 0; x <= w; x += 3) {
           const nx = x / w;
           const y =
             baseY +
             Math.sin(nx * Math.PI * 3.2 + phase) * amp +
-            Math.sin(nx * Math.PI * 7.1 - phase * 0.7) * amp * 0.35;
+            Math.sin(nx * Math.PI * 7.1 - phase * 0.7) * amp * 0.4;
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        const alpha = 0.12 + (i / lines) * 0.28;
+        const alpha = 0.28 + (i / lines) * 0.45;
         ctx.strokeStyle =
-          i % 2 === 0 ? `rgba(232, 140, 90, ${alpha})` : `rgba(56, 189, 248, ${alpha * 0.85})`;
-        ctx.lineWidth = 1.25 + (i % 2);
+          i % 2 === 0 ? `rgba(240, 150, 100, ${alpha})` : `rgba(56, 189, 248, ${alpha * 0.9})`;
+        ctx.lineWidth = 1.6 + (i % 2) * 0.8;
         ctx.stroke();
       }
 
       // Soft scan pulse
-      const pulse = ((t * 0.08) % 1);
+      const pulse = (t * 0.1) % 1;
       const py = h * pulse;
-      const band = ctx.createLinearGradient(0, py - 40, 0, py + 40);
+      const band = ctx.createLinearGradient(0, py - 50, 0, py + 50);
       band.addColorStop(0, "rgba(34, 211, 238, 0)");
-      band.addColorStop(0.5, "rgba(34, 211, 238, 0.07)");
+      band.addColorStop(0.5, "rgba(34, 211, 238, 0.16)");
       band.addColorStop(1, "rgba(34, 211, 238, 0)");
       ctx.fillStyle = band;
-      ctx.fillRect(0, py - 40, w, 80);
+      ctx.fillRect(0, py - 50, w, 100);
     };
 
     const tick = (now: number) => {

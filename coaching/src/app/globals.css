@@ -64,8 +64,8 @@ button:focus-visible {
   z-index: -1;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(3, 7, 15, 0.92) 0%, rgba(3, 7, 15, 0.72) 42%, rgba(3, 7, 15, 0.35) 100%),
-    linear-gradient(180deg, rgba(5, 12, 23, 0.2), rgba(5, 12, 23, 0.85));
+    linear-gradient(90deg, rgba(3, 7, 15, 0.88) 0%, rgba(3, 7, 15, 0.55) 38%, rgba(3, 7, 15, 0.12) 100%),
+    linear-gradient(180deg, rgba(5, 12, 23, 0.15), rgba(5, 12, 23, 0.7));
 }
 
 .hero {
